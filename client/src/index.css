@@ -105,3 +105,53 @@
 .hero-bg {
   background: linear-gradient(135deg, #1f2937 0%, #374151 50%, #111827 100%);
 }
+
+@keyframes float3d {
+  0%, 100% { 
+    transform: translateY(0px) rotateX(0deg) rotateY(0deg); 
+  }
+  33% { 
+    transform: translateY(-20px) rotateX(10deg) rotateY(120deg); 
+  }
+  66% { 
+    transform: translateY(-10px) rotateX(-10deg) rotateY(240deg); 
+  }
+}
+
+@keyframes pulse3d {
+  0%, 100% { 
+    transform: scale(1) rotateZ(0deg);
+    opacity: 0.7;
+  }
+  50% { 
+    transform: scale(1.1) rotateZ(180deg);
+    opacity: 1;
+  }
+}
+
+@keyframes orbital {
+  0% { 
+    transform: rotate(0deg) translateX(100px) rotate(0deg); 
+  }
+  100% { 
+    transform: rotate(360deg) translateX(100px) rotate(-360deg); 
+  }
+}
+
+.float-3d {
+  animation: float3d 6s ease-in-out infinite;
+}
+
+.pulse-3d {
+  animation: pulse3d 4s ease-in-out infinite;
+}
+
+.orbital-3d {
+  animation: orbital 20s linear infinite;
+}
+
+.glass-morphism {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}

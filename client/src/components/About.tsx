@@ -3,8 +3,48 @@ import profileImage from "@assets/e70b205d-a715-42ca-b5fc-080086a402bd_175028752
 
 export default function About() {
   return (
-    <section id="about" className="py-20 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="about" className="py-20 bg-gray-50 relative overflow-hidden">
+      {/* 3D Background Elements */}
+      <div className="absolute inset-0">
+        <motion.div
+          className="absolute top-20 right-20 w-16 h-16 glass-morphism rounded-xl"
+          animate={{
+            rotateX: [0, 180, 360],
+            rotateY: [0, 360],
+          }}
+          transition={{
+            duration: 12,
+            repeat: Infinity,
+            ease: "linear",
+          }}
+        />
+        <motion.div
+          className="absolute bottom-40 left-32 w-12 h-12 bg-gradient-to-br from-blue-400/30 to-purple-400/30 rounded-full"
+          animate={{
+            y: [0, -25, 0],
+            scale: [1, 1.4, 1],
+            rotateZ: [0, 180, 360],
+          }}
+          transition={{
+            duration: 7,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        />
+        <motion.div
+          className="absolute top-1/3 left-10 w-6 h-6 border border-blue-300/40 rounded-lg"
+          animate={{
+            rotateY: [0, 360],
+            x: [0, 30, 0],
+          }}
+          transition={{
+            duration: 5,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        />
+      </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <motion.div
             className="space-y-8"

@@ -16,41 +16,111 @@ export default function Hero() {
       {/* Gradient Background */}
       <div className="absolute inset-0 hero-bg"></div>
 
-      {/* Floating Elements */}
-      <div className="absolute inset-0">
+      {/* 3D Floating Elements */}
+      <div className="absolute inset-0 overflow-hidden">
+        {/* Geometric Shapes */}
         <motion.div
-          className="absolute top-1/4 left-1/4 w-72 h-72 bg-blue-400 rounded-full mix-blend-multiply filter blur-xl opacity-70"
+          className="absolute top-1/4 left-1/4 w-20 h-20 glass-morphism rounded-lg float-3d"
+          style={{ transformStyle: "preserve-3d" }}
           animate={{
-            y: [0, -20, 0],
+            rotateX: [0, 360],
+            rotateY: [0, 180],
           }}
           transition={{
-            duration: 3,
+            duration: 10,
+            repeat: Infinity,
+            ease: "linear",
+          }}
+        />
+        
+        <motion.div
+          className="absolute top-1/3 right-1/4 w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full pulse-3d"
+          style={{ transformStyle: "preserve-3d" }}
+        />
+        
+        <motion.div
+          className="absolute bottom-1/4 left-1/3 w-24 h-24 glass-morphism rounded-full orbital-3d"
+          style={{ transformStyle: "preserve-3d" }}
+        />
+
+        {/* Wireframe Cubes */}
+        <motion.div
+          className="absolute top-1/2 left-1/6"
+          animate={{
+            rotateX: [0, 360],
+            rotateZ: [0, 180],
+          }}
+          transition={{
+            duration: 8,
+            repeat: Infinity,
+            ease: "linear",
+          }}
+        >
+          <div className="w-12 h-12 border-2 border-white/30 transform rotate-45 float-3d" />
+        </motion.div>
+
+        <motion.div
+          className="absolute bottom-1/3 right-1/6"
+          animate={{
+            rotateY: [0, -360],
+            rotateX: [0, 180],
+          }}
+          transition={{
+            duration: 12,
+            repeat: Infinity,
+            ease: "linear",
+          }}
+        >
+          <div className="w-16 h-16 border border-orange-400/40 transform rotate-12 pulse-3d" />
+        </motion.div>
+
+        {/* Floating Particles */}
+        {[...Array(6)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute w-2 h-2 bg-white/60 rounded-full"
+            style={{
+              left: `${20 + i * 15}%`,
+              top: `${30 + i * 10}%`,
+            }}
+            animate={{
+              y: [0, -30, 0],
+              opacity: [0.3, 1, 0.3],
+              scale: [1, 1.5, 1],
+            }}
+            transition={{
+              duration: 3 + i * 0.5,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: i * 0.3,
+            }}
+          />
+        ))}
+
+        {/* Gradient Orbs with 3D effect */}
+        <motion.div
+          className="absolute top-1/5 right-1/3 w-32 h-32 bg-gradient-to-br from-cyan-400/40 to-blue-600/40 rounded-full filter blur-sm"
+          animate={{
+            scale: [1, 1.2, 1],
+            rotate: [0, 180, 360],
+          }}
+          transition={{
+            duration: 6,
             repeat: Infinity,
             ease: "easeInOut",
           }}
         />
+
         <motion.div
-          className="absolute top-1/3 right-1/4 w-72 h-72 bg-purple-400 rounded-full mix-blend-multiply filter blur-xl opacity-70"
+          className="absolute bottom-1/5 left-1/5 w-24 h-24 bg-gradient-to-br from-purple-400/40 to-pink-600/40 rounded-full filter blur-sm"
           animate={{
-            y: [0, -20, 0],
+            scale: [1.2, 1, 1.2],
+            rotate: [360, 180, 0],
           }}
           transition={{
-            duration: 3,
+            duration: 8,
             repeat: Infinity,
             ease: "easeInOut",
-            delay: 1,
-          }}
-        />
-        <motion.div
-          className="absolute bottom-1/4 left-1/2 transform -translate-x-1/2 w-72 h-72 bg-pink-400 rounded-full mix-blend-multiply filter blur-xl opacity-70"
-          animate={{
-            y: [0, -20, 0],
-          }}
-          transition={{
-            duration: 3,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 2,
           }}
         />
       </div>

@@ -66,8 +66,47 @@ export default function Contact() {
   ];
 
   return (
-    <section id="contact" className="py-20 bg-gray-900 text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="contact" className="py-20 bg-gray-900 text-white relative overflow-hidden">
+      {/* 3D Background Elements */}
+      <div className="absolute inset-0">
+        <motion.div
+          className="absolute top-16 left-16 w-24 h-24 glass-morphism rounded-full"
+          animate={{
+            rotateX: [0, 360],
+            y: [0, -30, 0],
+          }}
+          transition={{
+            duration: 10,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        />
+        <motion.div
+          className="absolute bottom-32 right-20 w-18 h-18 bg-gradient-to-r from-cyan-400/30 to-blue-500/30 rounded-lg"
+          animate={{
+            rotateZ: [0, 180, 360],
+            scale: [1, 1.3, 1],
+          }}
+          transition={{
+            duration: 8,
+            repeat: Infinity,
+            ease: "linear",
+          }}
+        />
+        <motion.div
+          className="absolute top-1/2 right-1/4 w-8 h-8 border-2 border-white/20 rounded-full"
+          animate={{
+            rotateY: [0, 360],
+            x: [0, 50, 0],
+          }}
+          transition={{
+            duration: 6,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        />
+      </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
           className="text-center mb-16"
           initial={{ opacity: 0, y: 50 }}

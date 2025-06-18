@@ -69,8 +69,35 @@ export default function Services() {
   }, []);
 
   return (
-    <section id="services" className="py-20 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="services" className="py-20 bg-gray-50 relative overflow-hidden">
+      {/* Floating 3D Background Elements */}
+      <div className="absolute inset-0">
+        <motion.div
+          className="absolute top-10 right-10 w-16 h-16 glass-morphism rounded-lg"
+          animate={{
+            rotateY: [0, 360],
+            rotateX: [0, 180],
+          }}
+          transition={{
+            duration: 15,
+            repeat: Infinity,
+            ease: "linear",
+          }}
+        />
+        <motion.div
+          className="absolute bottom-20 left-10 w-12 h-12 bg-gradient-to-r from-blue-400/30 to-purple-400/30 rounded-full"
+          animate={{
+            y: [0, -20, 0],
+            scale: [1, 1.2, 1],
+          }}
+          transition={{
+            duration: 4,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        />
+      </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
           className="text-center mb-16"
           initial={{ opacity: 0, y: 50 }}

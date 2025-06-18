@@ -52,8 +52,35 @@ export default function Projects() {
   ];
 
   return (
-    <section id="projects" className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="projects" className="py-20 bg-white relative overflow-hidden">
+      {/* Animated 3D Background */}
+      <div className="absolute inset-0">
+        <motion.div
+          className="absolute top-1/4 left-0 w-20 h-20 bg-gradient-to-br from-orange-400/20 to-red-400/20 rounded-full"
+          animate={{
+            x: [0, 100, 0],
+            rotateZ: [0, 360],
+          }}
+          transition={{
+            duration: 20,
+            repeat: Infinity,
+            ease: "linear",
+          }}
+        />
+        <motion.div
+          className="absolute bottom-1/3 right-0 w-14 h-14 glass-morphism rounded-lg"
+          animate={{
+            x: [0, -80, 0],
+            rotateY: [0, 180, 360],
+          }}
+          transition={{
+            duration: 12,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        />
+      </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
           className="text-center mb-16"
           initial={{ opacity: 0, y: 50 }}
