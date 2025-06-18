@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import profileImage from "@assets/e70b205d-a715-42ca-b5fc-080086a402bd_1750287529847.png";
 
 export default function About() {
   return (
@@ -28,7 +29,7 @@ export default function About() {
             viewport={{ once: true }}
           >
             <motion.img
-              src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=600"
+              src={profileImage}
               alt="원혜령 프로필"
               className="w-64 h-64 rounded-full mx-auto lg:mx-0 shadow-2xl object-cover"
               whileHover={{ scale: 1.05 }}
