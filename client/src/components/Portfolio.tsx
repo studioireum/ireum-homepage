@@ -1,6 +1,15 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { X } from "lucide-react";
+import gatuImage1 from "@assets/1729509891538-15_1750290785636.jpg";
+import gatuImage2 from "@assets/1729509891538-0_1750290785637.jpg";
+import gatuImage3 from "@assets/1729509891538-1_1750290785638.jpg";
+import gatuImage4 from "@assets/1729509891538-5_1750290785638.jpg";
+import gatuImage5 from "@assets/1729509891538-6_1750290785639.jpg";
+import gatuImage6 from "@assets/1729509891538-8_1750290785639.jpg";
+import gatuImage7 from "@assets/1729509891538-9_1750290785640.jpg";
+import gatuImage8 from "@assets/1729509891538-13_1750290785640.jpg";
+import gatuImage9 from "@assets/1729509891538-14_1750290785641.jpg";
 
 interface Project {
   title: string;
@@ -20,8 +29,7 @@ export default function Projects() {
       title: "가츠중독 - 돈카츠 프랜차이즈 1호점",
       description:
         "강동구에 위치한 돈카츠 프랜차이즈 1호점으로, 대기업 출신 창업자의 미니멀하고 내추럴한 공간 콘셉트를 구현했습니다. 조명의 색온도와 광원 설계, IoT/ICT 기반 신기술 조명기구 선정, 재료의 패턴과 컬러 매칭, 최적의 레이아웃 설계를 통해 브랜드 아이덴티티와 고객 경험을 조화시킨 공간을 완성했습니다.",
-      image:
-        "https://images.unsplash.com/photo-1551218808-94e220e084d2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=400",
+      image: gatuImage1,
       technologies: ["조명 설계", "IoT/ICT 기술", "미니멀 디자인"],
       techColors: [
         "bg-amber-100 text-amber-700",
@@ -29,9 +37,15 @@ export default function Projects() {
         "bg-green-100 text-green-700",
       ],
       detailImages: [
-        "https://images.unsplash.com/photo-1551218808-94e220e084d2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-        "https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-        "https://images.unsplash.com/photo-1552566120-a86dc2b03d2c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+        gatuImage1,
+        gatuImage2,
+        gatuImage3,
+        gatuImage4,
+        gatuImage5,
+        gatuImage6,
+        gatuImage7,
+        gatuImage8,
+        gatuImage9
       ],
       fullDescription: "강동구에 위치한 돈카츠 프랜차이즈 1호점 프로젝트입니다. 대기업에서 창업한 고객의 요구사항인 미니멀하고 내추럴한 분위기를 최대한 수용하여 공간을 디자인했습니다.\n\n주요 작업 내용:\n• 조명의 색온도와 광원 설계로 따뜻하고 자연스러운 분위기 연출\n• IoT/ICT 서비스가 가능한 신기술 조명기구 선정 및 적용\n• 재료의 패턴과 컬러, 수종 리딩을 통한 자연스러운 소재 매칭\n• 효율적인 동선을 고려한 레이아웃 설계\n\n아쉬웠던 점은 고객이 미리 제작한 로고와 간판 디자인이 전체 디자인 아이덴티티에 제약을 가해 더 유니크하고 차별화된 디자인을 구현하기 어려웠다는 점입니다.",
     },
