@@ -1,8 +1,8 @@
-# Korean Developer Portfolio
+# 원혜령 Space Branding Studio Portfolio
 
 ## Overview
 
-This is a Korean language developer portfolio website built as a full-stack application. The project showcases a modern web development stack with React frontend, Express backend, and PostgreSQL database integration. The portfolio is designed to display a developer's skills, projects, and contact information in an interactive and visually appealing format.
+This is a professional Korean language portfolio website for 원혜령's "스튜디오 이름" (Studio Name), a Space Branding specialist. The project showcases a modern web development stack with React frontend, Express backend, and PostgreSQL database integration. The portfolio is designed to display space branding expertise, architectural projects, and interior design work in an interactive and visually appealing format that reflects the sophisticated nature of space branding work.
 
 ## System Architecture
 
@@ -46,13 +46,13 @@ This is a Korean language developer portfolio website built as a full-stack appl
 - **Accessibility**: ARIA-compliant components from Radix UI
 
 ### Portfolio Sections
-- **Navigation**: Smooth scrolling navigation with mobile hamburger menu
-- **Hero Section**: Animated landing with gradient backgrounds
-- **About**: Personal introduction with profile image
-- **Skills**: Animated skill bars with categories (Frontend, Backend, Tools)
-- **Portfolio**: Project showcase with technology tags
-- **Contact**: Contact form with toast notifications
-- **Footer**: Social links and navigation
+- **Navigation**: Smooth scrolling navigation with mobile hamburger menu - updated for Space Branding studio
+- **Hero Section**: Animated landing with dark gradient backgrounds emphasizing space branding
+- **About**: Professional introduction showcasing 원혜령's journey from architecture to space branding
+- **Services**: Animated progress bars showcasing expertise in Architecture & Design, Interior & Design, Branding & Planning
+- **Projects**: Showcase of space branding projects including luxury hotels, cafes, and cultural spaces
+- **Contact**: Professional contact form with studio information
+- **Footer**: Professional footer with studio branding
 
 ## Data Flow
 
@@ -122,11 +122,26 @@ This is a Korean language developer portfolio website built as a full-stack appl
 
 ```
 Changelog:
-- June 18, 2025. Initial setup
+- June 18, 2025. Initial setup as developer portfolio
+- June 18, 2025. Complete transformation to Space Branding studio portfolio for 원혜령
+  - Updated branding, colors, and content for professional space branding work
+  - Changed navigation from skills/portfolio to services/projects
+  - Updated hero section for Space Branding studio messaging
+  - Replaced developer content with architecture, interior design, and branding expertise
+  - Added professional space branding project examples
+  - Updated contact information and studio branding throughout
 ```
 
 ## User Preferences
 
 ```
+User Profile: 원혜령, Space Branding specialist
+- Name: 원혜령
+- Studio: "스튜디오 이름" (Studio Name)
+- Background: Architecture major, graduate degree in Space Design (Interior)
+- Experience: Architecture firm (공간,정림), Samsung & Shinsegae Interior PM
+- Current focus: Space Branding (건축+인테리어+브랜딩)
+- Mission: Creating space culture by adding meaning and value to spaces
+
 Preferred communication style: Simple, everyday language.
 ```
