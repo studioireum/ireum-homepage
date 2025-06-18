@@ -8,51 +8,51 @@ interface Project {
   techColors: string[];
 }
 
-export default function Portfolio() {
+export default function Projects() {
   const projects: Project[] = [
     {
-      title: "E-commerce 플랫폼",
+      title: "럭셔리 부티크 호텔",
       description:
-        "React와 Node.js로 구축한 풀스택 전자상거래 웹사이트입니다. 사용자 친화적인 인터페이스와 결제 시스템을 구현했습니다.",
+        "고급스러운 부티크 호텔의 공간 브랜딩 프로젝트입니다. 모던하면서도 따뜻한 느낌의 공간을 연출하여 브랜드 아이덴티티를 강화했습니다.",
       image:
-        "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400",
-      technologies: ["React", "Node.js", "MongoDB"],
+        "https://images.unsplash.com/photo-1564501049412-61c2a3083791?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=400",
+      technologies: ["Space Design", "Brand Identity", "Lighting"],
       techColors: [
         "bg-blue-100 text-blue-700",
-        "bg-green-100 text-green-700",
+        "bg-orange-100 text-orange-700",
         "bg-yellow-100 text-yellow-700",
       ],
     },
     {
-      title: "Task Management 앱",
+      title: "카페 & 로스터리",
       description:
-        "팀 협업을 위한 태스크 관리 애플리케이션입니다. 드래그 앤 드롭 기능과 실시간 협업을 지원합니다.",
+        "원두의 향과 커피 문화를 공간에 녹여낸 브랜딩 프로젝트입니다. 산업적 느낌과 자연스러운 소재를 조화롭게 배치했습니다.",
       image:
-        "https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400",
-      technologies: ["Vue.js", "Express", "Socket.io"],
+        "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=400",
+      technologies: ["Interior Design", "Branding", "Material"],
       techColors: [
-        "bg-blue-100 text-blue-700",
+        "bg-green-100 text-green-700",
+        "bg-orange-100 text-orange-700",
         "bg-purple-100 text-purple-700",
-        "bg-red-100 text-red-700",
       ],
     },
     {
-      title: "날씨 예보 앱",
+      title: "문화복합공간",
       description:
-        "실시간 날씨 정보를 제공하는 PWA 앱입니다. 위치 기반 서비스와 푸시 알림을 지원합니다.",
+        "전시, 공연, 커뮤니티가 함께하는 복합문화공간의 Space Branding입니다. 다양한 활동이 자연스럽게 어우러지는 공간을 구현했습니다.",
       image:
-        "https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400",
-      technologies: ["React Native", "PWA", "API"],
+        "https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=400",
+      technologies: ["Architecture", "Cultural Space", "Community"],
       techColors: [
         "bg-blue-100 text-blue-700",
+        "bg-purple-100 text-purple-700",
         "bg-green-100 text-green-700",
-        "bg-orange-100 text-orange-700",
       ],
     },
   ];
 
   return (
-    <section id="portfolio" className="py-20 bg-white">
+    <section id="projects" className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           className="text-center mb-16"
@@ -62,10 +62,10 @@ export default function Portfolio() {
           viewport={{ once: true }}
         >
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-            포트폴리오
+            프로젝트
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            제가 작업한 주요 프로젝트들을 소개합니다.
+            Space Branding을 통해 완성된 공간들을 소개합니다.
           </p>
         </motion.div>
 
@@ -147,7 +147,7 @@ export default function Portfolio() {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
-            전체 포트폴리오 보기
+            전체 프로젝트 보기
             <i className="fas fa-arrow-right ml-2"></i>
           </motion.a>
         </motion.div>

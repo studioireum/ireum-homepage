@@ -11,8 +11,8 @@ export default function Footer() {
   const navigationItems = [
     { name: "홈", id: "home" },
     { name: "소개", id: "about" },
-    { name: "기술", id: "skills" },
-    { name: "포트폴리오", id: "portfolio" },
+    { name: "서비스", id: "services" },
+    { name: "프로젝트", id: "projects" },
     { name: "연락처", id: "contact" },
   ];
 
@@ -30,7 +30,7 @@ export default function Footer() {
             transition={{ duration: 0.5 }}
             viewport={{ once: true }}
           >
-            김개발
+            Studio Name
           </motion.div>
 
           <motion.p
@@ -40,7 +40,7 @@ export default function Footer() {
             transition={{ duration: 0.5, delay: 0.1 }}
             viewport={{ once: true }}
           >
-            창의적인 웹 개발자 & 디자이너
+            Space Branding 전문 스튜디오
           </motion.p>
 
           <motion.div
@@ -75,7 +75,7 @@ export default function Footer() {
             viewport={{ once: true }}
           >
             <p className="text-gray-400">
-              &copy; 2024 김개발. All rights reserved.
+              &copy; 2024 Studio Name. All rights reserved.
             </p>
           </motion.div>
         </div>

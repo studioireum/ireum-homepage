@@ -44,7 +44,7 @@ export default function Contact() {
     {
       icon: "fas fa-envelope",
       title: "이메일",
-      content: "kim.developer@email.com",
+      content: "studio@spacebranding.co.kr",
     },
     {
       icon: "fas fa-phone",
