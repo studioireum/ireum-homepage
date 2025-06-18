@@ -67,19 +67,19 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            안녕하세요!
+            Space Branding
             <br />
-            <span className="gradient-text">김개발</span>입니다
+            <span className="gradient-text">Studio</span>
           </motion.h1>
 
           <motion.p
-            className="text-xl md:text-2xl mb-8 text-blue-100 max-w-3xl mx-auto"
+            className="text-xl md:text-2xl mb-8 text-gray-100 max-w-3xl mx-auto"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
           >
-            창의적인 웹 개발자이자 디자이너로서 사용자 경험을 중시하며, 혁신적인
-            디지털 솔루션을 만들어갑니다.
+            건축+인테리어+브랜딩을 통해 공간에 의미와 가치를 부여하고,
+            <br />새로운 공간문화를 만들어갑니다.
           </motion.p>
 
           <motion.div
@@ -89,12 +89,12 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.6 }}
           >
             <motion.button
-              onClick={() => scrollToSection("portfolio")}
-              className="bg-yellow-500 hover:bg-yellow-600 text-white px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 shadow-lg"
+              onClick={() => scrollToSection("projects")}
+              className="bg-primary hover:bg-orange-600 text-white px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 shadow-lg"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              포트폴리오 보기
+              프로젝트 보기
             </motion.button>
             <motion.button
               onClick={() => scrollToSection("contact")}

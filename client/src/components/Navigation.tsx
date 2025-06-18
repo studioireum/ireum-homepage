@@ -41,15 +41,15 @@ export default function Navigation() {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
-            김개발
+            Studio Name
           </motion.div>
 
           <div className="hidden md:flex space-x-8">
             {[
               { name: "홈", id: "home" },
               { name: "소개", id: "about" },
-              { name: "기술", id: "skills" },
-              { name: "포트폴리오", id: "portfolio" },
+              { name: "서비스", id: "services" },
+              { name: "프로젝트", id: "projects" },
               { name: "연락처", id: "contact" },
             ].map((item) => (
               <motion.button
@@ -92,8 +92,8 @@ export default function Navigation() {
           {[
             { name: "홈", id: "home" },
             { name: "소개", id: "about" },
-            { name: "기술", id: "skills" },
-            { name: "포트폴리오", id: "portfolio" },
+            { name: "서비스", id: "services" },
+            { name: "프로젝트", id: "projects" },
             { name: "연락처", id: "contact" },
           ].map((item) => (
             <motion.button
