@@ -1,0 +1,132 @@
+# Korean Developer Portfolio
+
+## Overview
+
+This is a Korean language developer portfolio website built as a full-stack application. The project showcases a modern web development stack with React frontend, Express backend, and PostgreSQL database integration. The portfolio is designed to display a developer's skills, projects, and contact information in an interactive and visually appealing format.
+
+## System Architecture
+
+### Frontend Architecture
+- **Framework**: React 18 with TypeScript
+- **Styling**: Tailwind CSS with shadcn/ui component library
+- **Animations**: Framer Motion for smooth transitions and interactions
+- **State Management**: TanStack Query (React Query) for server state management
+- **Routing**: Wouter for lightweight client-side routing
+- **Build Tool**: Vite for fast development and optimized production builds
+
+### Backend Architecture
+- **Runtime**: Node.js with Express.js framework
+- **Language**: TypeScript with ES modules
+- **Database**: PostgreSQL with Drizzle ORM
+- **Database Provider**: Neon Database (serverless PostgreSQL)
+- **Session Management**: Express sessions with PostgreSQL store
+- **Development**: Hot reload with tsx for TypeScript execution
+
+### Project Structure
+```
+├── client/           # Frontend React application
+├── server/           # Backend Express application
+├── shared/           # Shared TypeScript schemas and types
+├── migrations/       # Database migration files
+└── dist/            # Production build output
+```
+
+## Key Components
+
+### Database Layer
+- **ORM**: Drizzle ORM with PostgreSQL dialect
+- **Schema**: Centralized schema definitions in `shared/schema.ts`
+- **Current Tables**: Users table with authentication fields
+- **Storage Interface**: Abstracted storage layer with both in-memory and database implementations
+
+### UI Components
+- **Component Library**: shadcn/ui with Radix UI primitives
+- **Design System**: Consistent theming with CSS variables
+- **Responsive Design**: Mobile-first approach with Tailwind breakpoints
+- **Accessibility**: ARIA-compliant components from Radix UI
+
+### Portfolio Sections
+- **Navigation**: Smooth scrolling navigation with mobile hamburger menu
+- **Hero Section**: Animated landing with gradient backgrounds
+- **About**: Personal introduction with profile image
+- **Skills**: Animated skill bars with categories (Frontend, Backend, Tools)
+- **Portfolio**: Project showcase with technology tags
+- **Contact**: Contact form with toast notifications
+- **Footer**: Social links and navigation
+
+## Data Flow
+
+### Frontend Data Flow
+1. React components use TanStack Query for server state
+2. API requests handled through centralized `apiRequest` utility
+3. Form state managed with React Hook Form and Zod validation
+4. UI state handled with React hooks and context
+
+### Backend Data Flow
+1. Express routes handle API endpoints (prefixed with `/api`)
+2. Storage interface abstracts database operations
+3. Request/response logging middleware for development
+4. Error handling middleware for graceful error responses
+
+### Development vs Production
+- **Development**: Vite dev server with HMR, in-memory storage fallback
+- **Production**: Static file serving, compiled server bundle, PostgreSQL database
+
+## External Dependencies
+
+### Core Dependencies
+- **@neondatabase/serverless**: Serverless PostgreSQL connection
+- **drizzle-orm**: Type-safe database ORM
+- **@tanstack/react-query**: Server state management
+- **framer-motion**: Animation library
+- **wouter**: Lightweight routing
+- **react-hook-form**: Form handling
+- **zod**: Schema validation
+
+### UI Dependencies
+- **@radix-ui/***: Headless UI primitives
+- **tailwindcss**: Utility-first CSS framework
+- **class-variance-authority**: Component variant management
+- **lucide-react**: Icon library
+
+### Development Dependencies
+- **tsx**: TypeScript execution for development
+- **esbuild**: Fast JavaScript bundler for server
+- **drizzle-kit**: Database migration tools
+
+## Deployment Strategy
+
+### Replit Configuration
+- **Runtime**: Node.js 20 with PostgreSQL 16 module
+- **Development**: `npm run dev` starts both frontend and backend
+- **Production Build**: Vite builds frontend, esbuild bundles server
+- **Port Configuration**: Server on port 5000, external port 80
+- **Auto-scaling**: Configured for Replit's autoscale deployment
+
+### Build Process
+1. **Frontend**: Vite builds React app to `dist/public`
+2. **Backend**: esbuild bundles server to `dist/index.js`
+3. **Database**: Drizzle migrations applied via `npm run db:push`
+
+### Environment Variables
+- **DATABASE_URL**: PostgreSQL connection string (required)
+- **NODE_ENV**: Environment mode (development/production)
+
+### Deployment Commands
+- **Development**: `npm run dev`
+- **Build**: `npm run build`
+- **Production**: `npm run start`
+- **Type Check**: `npm run check`
+
+## Changelog
+
+```
+Changelog:
+- June 18, 2025. Initial setup
+```
+
+## User Preferences
+
+```
+Preferred communication style: Simple, everyday language.
+```
