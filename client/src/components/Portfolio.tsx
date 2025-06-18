@@ -49,6 +49,45 @@ export default function Projects() {
         "bg-green-100 text-green-700",
       ],
     },
+    {
+      title: "신세계백화점 강남점 VIP 라운지",
+      description:
+        "럭셔리 브랜드의 정체성을 공간에 구현한 프리미엄 고객 전용 라운지로, 브랜드 가치와 고객 경험을 일치시키는 통합적 공간 브랜딩 프로젝트입니다.",
+      image:
+        "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=400",
+      technologies: ["럭셔리 브랜딩", "인테리어 디자인", "고객 경험"],
+      techColors: [
+        "bg-amber-100 text-amber-700",
+        "bg-slate-100 text-slate-700", 
+        "bg-rose-100 text-rose-700",
+      ],
+    },
+    {
+      title: "제주 문화예술공간 '바람'",
+      description:
+        "제주의 자연과 문화적 정체성을 현대적 감각으로 재해석한 복합문화공간으로, 지역성과 보편성이 조화된 공간 브랜딩을 구현했습니다.",
+      image:
+        "https://images.unsplash.com/photo-1544986581-efac024faf62?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=400",
+      technologies: ["문화공간 기획", "지역 브랜딩", "자연 친화적 디자인"],
+      techColors: [
+        "bg-green-100 text-green-700",
+        "bg-blue-100 text-blue-700",
+        "bg-orange-100 text-orange-700",
+      ],
+    },
+    {
+      title: "테헤란로 프리미엄 오피스 로비",
+      description:
+        "혁신과 신뢰를 상징하는 기업 브랜드 가치를 공간에 투영한 오피스 빌딩 로비 및 공용공간 브랜딩으로, 직원과 방문객에게 일관된 브랜드 경험을 제공합니다.",
+      image:
+        "https://images.unsplash.com/photo-1497366811353-6870744d04b2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=400",
+      technologies: ["기업 브랜딩", "오피스 디자인", "브랜드 경험"],
+      techColors: [
+        "bg-gray-100 text-gray-700",
+        "bg-blue-100 text-blue-700",
+        "bg-teal-100 text-teal-700",
+      ],
+    },
   ];
 
   return (
