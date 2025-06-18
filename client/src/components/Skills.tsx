@@ -14,38 +14,38 @@ interface SkillCategory {
   skills: Skill[];
 }
 
-export default function Skills() {
+export default function Services() {
   const [isVisible, setIsVisible] = useState(false);
 
   const skillCategories: SkillCategory[] = [
     {
-      title: "프론트엔드",
-      icon: "fab fa-html5",
+      title: "건축 & 설계",
+      icon: "fas fa-building",
       iconColor: "text-blue-600",
       skills: [
-        { name: "React", percentage: 90, color: "bg-blue-600" },
-        { name: "JavaScript/TypeScript", percentage: 85, color: "bg-blue-600" },
-        { name: "CSS/Tailwind", percentage: 88, color: "bg-blue-600" },
+        { name: "공간 설계", percentage: 95, color: "bg-blue-600" },
+        { name: "건축 기획", percentage: 90, color: "bg-blue-600" },
+        { name: "도면 작성", percentage: 88, color: "bg-blue-600" },
       ],
     },
     {
-      title: "백엔드",
-      icon: "fas fa-server",
+      title: "인테리어 & 디자인",
+      icon: "fas fa-palette",
       iconColor: "text-green-600",
       skills: [
-        { name: "Node.js", percentage: 82, color: "bg-green-600" },
-        { name: "Python", percentage: 75, color: "bg-green-600" },
-        { name: "MongoDB", percentage: 80, color: "bg-green-600" },
+        { name: "공간 디자인", percentage: 95, color: "bg-green-600" },
+        { name: "인테리어 PM", percentage: 92, color: "bg-green-600" },
+        { name: "컬러 & 소재", percentage: 90, color: "bg-green-600" },
       ],
     },
     {
-      title: "도구 & 기타",
-      icon: "fas fa-tools",
+      title: "브랜딩 & 기획",
+      icon: "fas fa-lightbulb",
       iconColor: "text-purple-600",
       skills: [
-        { name: "Git/GitHub", percentage: 90, color: "bg-purple-600" },
-        { name: "Docker", percentage: 70, color: "bg-purple-600" },
-        { name: "AWS", percentage: 65, color: "bg-purple-600" },
+        { name: "브랜드 전략", percentage: 88, color: "bg-purple-600" },
+        { name: "공간 브랜딩", percentage: 95, color: "bg-purple-600" },
+        { name: "문화 기획", percentage: 85, color: "bg-purple-600" },
       ],
     },
   ];
@@ -60,7 +60,7 @@ export default function Skills() {
       { threshold: 0.5 }
     );
 
-    const skillsSection = document.getElementById("skills");
+    const skillsSection = document.getElementById("services");
     if (skillsSection) {
       observer.observe(skillsSection);
     }
@@ -69,7 +69,7 @@ export default function Skills() {
   }, []);
 
   return (
-    <section id="skills" className="py-20 bg-gray-50">
+    <section id="services" className="py-20 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           className="text-center mb-16"
@@ -79,10 +79,10 @@ export default function Skills() {
           viewport={{ once: true }}
         >
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-            기술 스택
+            서비스
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            다양한 기술을 활용하여 최고의 결과물을 만들어냅니다.
+            Space Branding을 통해 공간에 새로운 가치를 창조합니다.
           </p>
         </motion.div>
 
@@ -100,9 +100,9 @@ export default function Skills() {
               <div className="text-center mb-6">
                 <motion.div
                   className={`w-16 h-16 ${
-                    category.title === "프론트엔드"
+                    category.title === "건축 & 설계"
                       ? "bg-blue-100"
-                      : category.title === "백엔드"
+                      : category.title === "인테리어 & 디자인"
                       ? "bg-green-100"
                       : "bg-purple-100"
                   } rounded-full flex items-center justify-center mx-auto mb-4`}

@@ -12,10 +12,10 @@ export default function About() {
           viewport={{ once: true }}
         >
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-            나에 대해서
+            About Studio
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            열정적인 개발자로서 새로운 기술을 배우고 도전하는 것을 좋아합니다.
+            공간에 새로운 가치와 의미를 부여하는 Space Branding 전문 스튜디오입니다.
           </p>
         </motion.div>
 
@@ -28,8 +28,8 @@ export default function About() {
             viewport={{ once: true }}
           >
             <motion.img
-              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=600"
-              alt="프로필 사진"
+              src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=600"
+              alt="원혜령 프로필"
               className="w-64 h-64 rounded-full mx-auto lg:mx-0 shadow-2xl object-cover"
               whileHover={{ scale: 1.05 }}
               transition={{ duration: 0.3 }}
@@ -44,16 +44,16 @@ export default function About() {
             viewport={{ once: true }}
           >
             <div className="space-y-6">
-              <h3 className="text-2xl font-semibold text-gray-900">나의 여정</h3>
+              <h3 className="text-2xl font-semibold text-gray-900">원혜령의 여정</h3>
               <p className="text-lg text-gray-600 leading-relaxed">
-                컴퓨터공학을 전공하며 웹 개발에 매력을 느꼈습니다. 사용자가
-                직관적으로 사용할 수 있는 인터페이스를 만드는 것에 큰 보람을
-                느끼며, 항상 최신 기술 트렌드를 따라가려 노력합니다.
+                건축을 전공하고 대학원에서는 공간디자인(인테리어)을 전공했습니다. 
+                공간,정림에서 건축 관련 실무를 쌓고, 삼성과 신세계에서 인테리어 PM으로 
+                다양한 프로젝트를 성공적으로 완수했습니다.
               </p>
               <p className="text-lg text-gray-600 leading-relaxed">
-                현재는 React와 Node.js를 주력으로 하는 풀스택 개발자로
-                활동하고 있으며, 사용자 경험을 최우선으로 생각하는 개발 철학을
-                가지고 있습니다.
+                신세계 퇴직 후, 건축+인테리어+브랜딩을 결합한 "Space Branding"이라는 
+                새로운 패러다임으로 공간을 기획하고 만들어 공간에 의미와 가치를 부여하는 
+                공간문화 창조 작업을 하고 있습니다.
               </p>
             </div>
 
@@ -69,7 +69,7 @@ export default function About() {
                 whileHover={{ scale: 1.05 }}
                 transition={{ duration: 0.3 }}
               >
-                <div className="text-3xl font-bold text-primary mb-2">3+</div>
+                <div className="text-3xl font-bold text-primary mb-2">10+</div>
                 <div className="text-gray-600">년 경험</div>
               </motion.div>
               <motion.div
@@ -77,8 +77,8 @@ export default function About() {
                 whileHover={{ scale: 1.05 }}
                 transition={{ duration: 0.3 }}
               >
-                <div className="text-3xl font-bold text-primary mb-2">15+</div>
-                <div className="text-gray-600">완료 프로젝트</div>
+                <div className="text-3xl font-bold text-primary mb-2">50+</div>
+                <div className="text-gray-600">공간 프로젝트</div>
               </motion.div>
             </motion.div>
           </motion.div>
