@@ -63,7 +63,7 @@ export default function About() {
               >
                 안녕하세요,
                 <br />
-                <span className="text-blue-600">저는 원혜령</span>
+                <span className="text-primary">저는 원혜령</span>
                 <br />
                 입니다
               </motion.h1>
@@ -92,7 +92,7 @@ export default function About() {
                     const element = document.getElementById("projects");
                     if (element) element.scrollIntoView({ behavior: "smooth" });
                   }}
-                  className="bg-blue-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors"
+                  className="bg-primary text-primary-foreground px-6 py-3 rounded-lg font-medium hover:bg-primary/90 transition-colors"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >

@@ -55,7 +55,7 @@ export default function Navigation() {
               <motion.button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className="text-gray-700 hover:text-primary transition-colors duration-300"
+                className="text-muted-foreground hover:text-primary transition-colors duration-300"
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.95 }}
               >
@@ -67,7 +67,7 @@ export default function Navigation() {
           <div className="md:hidden">
             <motion.button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="text-gray-700 hover:text-primary"
+              className="text-muted-foreground hover:text-primary"
               whileTap={{ scale: 0.95 }}
             >
               <i className="fas fa-bars text-xl"></i>
@@ -99,7 +99,7 @@ export default function Navigation() {
             <motion.button
               key={item.id}
               onClick={() => scrollToSection(item.id)}
-              className="block w-full text-left text-gray-700 hover:text-primary transition-colors duration-300"
+              className="block w-full text-left text-muted-foreground hover:text-primary transition-colors duration-300"
               whileHover={{ x: 10 }}
             >
               {item.name}
