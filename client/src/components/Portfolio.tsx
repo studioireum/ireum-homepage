@@ -1,4 +1,6 @@
 import { motion } from "framer-motion";
+import { useState } from "react";
+import { X } from "lucide-react";
 
 interface Project {
   title: string;
@@ -6,9 +8,13 @@ interface Project {
   image: string;
   technologies: string[];
   techColors: string[];
+  detailImages?: string[];
+  fullDescription?: string;
 }
 
 export default function Projects() {
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
   const projects: Project[] = [
     {
       title: "가츠중독 - 돈카츠 프랜차이즈 1호점",
@@ -22,6 +28,12 @@ export default function Projects() {
         "bg-blue-100 text-blue-700",
         "bg-green-100 text-green-700",
       ],
+      detailImages: [
+        "https://images.unsplash.com/photo-1551218808-94e220e084d2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        "https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        "https://images.unsplash.com/photo-1552566120-a86dc2b03d2c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      ],
+      fullDescription: "강동구에 위치한 돈카츠 프랜차이즈 1호점 프로젝트입니다. 대기업에서 창업한 고객의 요구사항인 미니멀하고 내추럴한 분위기를 최대한 수용하여 공간을 디자인했습니다.\n\n주요 작업 내용:\n• 조명의 색온도와 광원 설계로 따뜻하고 자연스러운 분위기 연출\n• IoT/ICT 서비스가 가능한 신기술 조명기구 선정 및 적용\n• 재료의 패턴과 컬러, 수종 리딩을 통한 자연스러운 소재 매칭\n• 효율적인 동선을 고려한 레이아웃 설계\n\n아쉬웠던 점은 고객이 미리 제작한 로고와 간판 디자인이 전체 디자인 아이덴티티에 제약을 가해 더 유니크하고 차별화된 디자인을 구현하기 어려웠다는 점입니다.",
     },
     {
       title: "스마트 공간 추천 시스템",
@@ -176,24 +188,15 @@ export default function Projects() {
                 </div>
 
                 <div className="flex gap-4">
-                  <motion.a
-                    href="#"
+                  <motion.button
+                    onClick={() => setSelectedProject(project)}
                     className="text-primary hover:text-blue-700 transition-colors flex items-center"
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                   >
-                    <i className="fas fa-external-link-alt mr-2"></i>
-                    Live Demo
-                  </motion.a>
-                  <motion.a
-                    href="#"
-                    className="text-gray-600 hover:text-gray-800 transition-colors flex items-center"
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    <i className="fab fa-github mr-2"></i>
-                    GitHub
-                  </motion.a>
+                    <i className="fas fa-images mr-2"></i>
+                    상세보기
+                  </motion.button>
                 </div>
               </div>
             </motion.div>
@@ -218,6 +221,92 @@ export default function Projects() {
           </motion.a>
         </motion.div>
       </div>
+
+      {/* Project Detail Modal */}
+      {selectedProject && (
+        <motion.div
+          className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={() => setSelectedProject(null)}
+        >
+          <motion.div
+            className="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto"
+            initial={{ scale: 0.8, y: 50 }}
+            animate={{ scale: 1, y: 0 }}
+            exit={{ scale: 0.8, y: 50 }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Modal Header */}
+            <div className="sticky top-0 bg-white border-b p-6 flex justify-between items-center rounded-t-2xl">
+              <h3 className="text-2xl font-bold text-gray-900">
+                {selectedProject.title}
+              </h3>
+              <button
+                onClick={() => setSelectedProject(null)}
+                className="p-2 hover:bg-gray-100 rounded-full transition-colors"
+              >
+                <X size={24} />
+              </button>
+            </div>
+
+            {/* Modal Content */}
+            <div className="p-6">
+              {/* Main Image */}
+              <div className="mb-6">
+                <img
+                  src={selectedProject.image}
+                  alt={selectedProject.title}
+                  className="w-full h-64 object-cover rounded-lg"
+                />
+              </div>
+
+              {/* Project Details */}
+              <div className="mb-6">
+                <h4 className="text-lg font-semibold mb-3">프로젝트 상세 설명</h4>
+                <div className="text-gray-700 whitespace-pre-line leading-relaxed">
+                  {selectedProject.fullDescription || selectedProject.description}
+                </div>
+              </div>
+
+              {/* Technologies */}
+              <div className="mb-6">
+                <h4 className="text-lg font-semibold mb-3">사용 기술 및 전문 분야</h4>
+                <div className="flex flex-wrap gap-2">
+                  {selectedProject.technologies.map((tech, index) => (
+                    <span
+                      key={tech}
+                      className={`px-4 py-2 rounded-full text-sm ${selectedProject.techColors[index]}`}
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Additional Images Gallery */}
+              {selectedProject.detailImages && selectedProject.detailImages.length > 0 && (
+                <div className="mb-6">
+                  <h4 className="text-lg font-semibold mb-3">프로젝트 갤러리</h4>
+                  <div className="grid md:grid-cols-2 gap-4">
+                    {selectedProject.detailImages.map((image, index) => (
+                      <motion.img
+                        key={index}
+                        src={image}
+                        alt={`${selectedProject.title} - 이미지 ${index + 1}`}
+                        className="w-full h-48 object-cover rounded-lg cursor-pointer hover:shadow-lg transition-shadow"
+                        whileHover={{ scale: 1.02 }}
+                        transition={{ duration: 0.2 }}
+                      />
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
     </section>
   );
 }
