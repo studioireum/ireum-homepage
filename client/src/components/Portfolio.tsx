@@ -11,41 +11,41 @@ interface Project {
 export default function Projects() {
   const projects: Project[] = [
     {
-      title: "럭셔리 부티크 호텔",
+      title: "AI 기반 공간 분석 플랫폼",
       description:
-        "고급스러운 부티크 호텔의 공간 브랜딩 프로젝트입니다. 모던하면서도 따뜻한 느낌의 공간을 연출하여 브랜드 아이덴티티를 강화했습니다.",
+        "머신러닝과 컴퓨터 비전을 활용하여 공간의 동선, 조도, 음향을 분석하고 최적의 공간 설계안을 제안하는 AI 플랫폼입니다.",
       image:
-        "https://images.unsplash.com/photo-1564501049412-61c2a3083791?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=400",
-      technologies: ["Space Design", "Brand Identity", "Lighting"],
+        "https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=400",
+      technologies: ["Python", "TensorFlow", "Computer Vision"],
       techColors: [
         "bg-blue-100 text-blue-700",
         "bg-orange-100 text-orange-700",
-        "bg-yellow-100 text-yellow-700",
-      ],
-    },
-    {
-      title: "카페 & 로스터리",
-      description:
-        "원두의 향과 커피 문화를 공간에 녹여낸 브랜딩 프로젝트입니다. 산업적 느낌과 자연스러운 소재를 조화롭게 배치했습니다.",
-      image:
-        "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=400",
-      technologies: ["Interior Design", "Branding", "Material"],
-      techColors: [
         "bg-green-100 text-green-700",
-        "bg-orange-100 text-orange-700",
-        "bg-purple-100 text-purple-700",
       ],
     },
     {
-      title: "문화복합공간",
+      title: "스마트 공간 추천 시스템",
       description:
-        "전시, 공연, 커뮤니티가 함께하는 복합문화공간의 Space Branding입니다. 다양한 활동이 자연스럽게 어우러지는 공간을 구현했습니다.",
+        "사용자의 행동 패턴과 선호도를 학습하여 개인 맞춤형 공간 레이아웃과 인테리어 요소를 추천하는 AI 시스템입니다.",
       image:
-        "https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=400",
-      technologies: ["Architecture", "Cultural Space", "Community"],
+        "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=400",
+      technologies: ["AI/ML", "Data Analytics", "React"],
       techColors: [
-        "bg-blue-100 text-blue-700",
         "bg-purple-100 text-purple-700",
+        "bg-blue-100 text-blue-700",
+        "bg-cyan-100 text-cyan-700",
+      ],
+    },
+    {
+      title: "AR 공간 시뮬레이션 앱",
+      description:
+        "증강현실 기술을 활용하여 실제 공간에서 가상의 인테리어와 가구 배치를 미리 체험할 수 있는 모바일 애플리케이션입니다.",
+      image:
+        "https://images.unsplash.com/photo-1617802690992-15d93263d3a9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=400",
+      technologies: ["AR/VR", "Unity", "Mobile App"],
+      techColors: [
+        "bg-pink-100 text-pink-700",
+        "bg-indigo-100 text-indigo-700",
         "bg-green-100 text-green-700",
       ],
     },
@@ -65,7 +65,7 @@ export default function Projects() {
             프로젝트
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Space Branding을 통해 완성된 공간들을 소개합니다.
+            AI 기술과 Space Branding을 결합한 혁신적인 프로젝트들을 소개합니다.
           </p>
         </motion.div>
 
