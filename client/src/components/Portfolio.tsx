@@ -11,6 +11,20 @@ import gatuImage7 from "@assets/1729509891538-9_1750290785640.jpg";
 import gatuImage8 from "@assets/1729509891538-13_1750290785640.jpg";
 import gatuImage9 from "@assets/1729509891538-14_1750290785641.jpg";
 
+// ND 직원식당 이미지들
+import ndImage1 from "@assets/songgagyeonggihoeg_55459_Eye-level_diagonal_interior_view_of__7dd72bab-0f9b-4bed-8170-cc5997beb452_3_1750291977950.png";
+import ndImage2 from "@assets/songgagyeonggihoeg_55459_Front-facing_wide-angle_interior_vie_a5de889e-9a30-4da9-be27-dbfe1680d563_0_1750291977950.png";
+import ndImage3 from "@assets/songgagyeonggihoeg_55459_Front-facing_wide-angle_interior_vie_a5de889e-9a30-4da9-be27-dbfe1680d563_0 (1)_1750291977951.png";
+import ndImage4 from "@assets/songgagyeonggihoeg_55459_Front-facing_wide-angle_interior_vie_a5de889e-9a30-4da9-be27-dbfe1680d563_1_1750291977951.png";
+import ndImage5 from "@assets/songgagyeonggihoeg_55459_Front-facing_wide-angle_interior_vie_a5de889e-9a30-4da9-be27-dbfe1680d563_2_1750291977952.png";
+import ndImage6 from "@assets/songgagyeonggihoeg_55459_Front-facing_wide-angle_interior_vie_a5de889e-9a30-4da9-be27-dbfe1680d563_3_1750291977952.png";
+import ndImage7 from "@assets/songgagyeonggihoeg_55459_Interior_material_sample_board_for_c_3117597c-6cbc-4111-9071-8bfb02eb2b7c_0_1750291977952.png";
+import ndImage8 from "@assets/songgagyeonggihoeg_55459_Interior_material_sample_board_for_c_3117597c-6cbc-4111-9071-8bfb02eb2b7c_1_1750291977953.png";
+import ndImage9 from "@assets/songgagyeonggihoeg_55459_Interior_material_sample_board_for_c_3117597c-6cbc-4111-9071-8bfb02eb2b7c_2_1750291977953.png";
+import ndImage10 from "@assets/songgagyeonggihoeg_55459_Wall-fixed_bench_seating_with_compac_34555dbb-4a05-42cc-a3f1-4b99f8451ab5_3_1750291977953.png";
+import ndImage11 from "@assets/songgagyeonggihoeg_55459_Wall-fixed_bench_seating_with_compac_41d9114b-1b2c-4729-98b7-e93de82446e8_2_1750291977954.png";
+import ndImage12 from "@assets/songgagyeonggihoeg_55459_Single-person_dining_seats_in_an_und_77d2f878-95b8-47ed-a0e8-a8172fe40767_0_1750291977954.png";
+
 interface Project {
   title: string;
   description: string;
@@ -50,17 +64,32 @@ export default function Projects() {
       fullDescription: "강동구에 위치한 돈카츠 프랜차이즈 1호점 프로젝트입니다. 대기업에서 창업한 고객의 요구사항인 미니멀하고 내추럴한 분위기를 최대한 수용하여 공간을 디자인했습니다.\n\n주요 작업 내용:\n• 조명의 색온도와 광원 설계로 따뜻하고 자연스러운 분위기 연출\n• IoT/ICT 서비스가 가능한 신기술 조명기구 선정 및 적용\n• 재료의 패턴과 컬러, 수종 리딩을 통한 자연스러운 소재 매칭\n• 효율적인 동선을 고려한 레이아웃 설계\n\n아쉬웠던 점은 고객이 미리 제작한 로고와 간판 디자인이 전체 디자인 아이덴티티에 제약을 가해 더 유니크하고 차별화된 디자인을 구현하기 어려웠다는 점입니다.",
     },
     {
-      title: "스마트 공간 추천 시스템",
+      title: "직원식당 'ND' 리뉴얼",
       description:
-        "사용자의 행동 패턴과 선호도를 학습하여 개인 맞춤형 공간 레이아웃과 인테리어 요소를 추천하는 AI 시스템입니다.",
+        "명동 대기업 사옥 내 200평 규모 직원식당 리뉴얼 프로젝트로, 하루 1,500식을 소화하는 대규모 복지시설의 힐링‧웰니스 경험을 위한 브랜드 키컬러와 가변형 조닝을 적용한 통합 공간 디자인입니다.",
       image:
         "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=400",
-      technologies: ["AI/ML", "Data Analytics", "React"],
+      technologies: ["조명 설계 & 색온도 컨트롤", "IoT / 스마트 다이닝", "브랜드 경험 디자인"],
       techColors: [
-        "bg-purple-100 text-purple-700",
         "bg-blue-100 text-blue-700",
-        "bg-cyan-100 text-cyan-700",
+        "bg-green-100 text-green-700",
+        "bg-purple-100 text-purple-700",
       ],
+      detailImages: [
+        ndImage1,
+        ndImage2,
+        ndImage3,
+        ndImage4,
+        ndImage5,
+        ndImage6,
+        ndImage7,
+        ndImage8,
+        ndImage9,
+        ndImage10,
+        ndImage11,
+        ndImage12
+      ],
+      fullDescription: "명동에 위치한 대기업 사옥 내 직원식당 'ND' 리뉴얼 프로젝트입니다. 총 200평(약 660 ㎡)의 공간에서 하루 최대 1,500식을 소화해야 하는 대규모 복지 시설로, 브랜드의 키컬러와 따뜻한 정서를 담아 힐링‧웰니스 경험을 제공하는 것을 핵심 목표로 삼았습니다.\n\n주요 작업 내용:\n• 브랜드 키컬러(제이드 그린 & 웜 그레이)를 주조색으로 설정하고, 가구·텍스타일에 단계적 그라데이션 적용\n• 가변 색온도 조명(2700-5000 K Tunable White)과 간접광 조합으로 시간대별 '활력 ↔ 휴식' 분위기 전환\n• 순환형 뷔페 라인 + 스마트 키오스크 + 트레이 반환 로봇 도입으로 피크 타임 원활한 흐름 유지\n• 바이오필릭 요소: 실내 수직정원·아로마 테라피 존·천연 목재·저 VOC 도료로 오감 힐링 강화\n• 흡음 천장패널·소음 차단 벽체로 1,500명 규모의 잔향 및 소음 최소화\n• IoT 센서 기반 HVAC·조명 자동 제어, 에너지 모니터링 시스템으로 친환경·저비용 운영 실현\n\n아쉬웠던 점:\n기존 설비층 고가(높이) 한계로 대형 천창을 계획대로 설치하지 못해, 자연채광 대신 간접조명 비중을 높여야 했던 점이 가장 아쉬웠습니다.",
     },
     {
       title: "AR 공간 시뮬레이션 앱",
