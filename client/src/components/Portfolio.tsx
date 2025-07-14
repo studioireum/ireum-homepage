@@ -103,9 +103,9 @@ export default function Projects() {
       image: gatuImageNew,
       technologies: ["조명 설계", "IoT/ICT 기술", "미니멀 디자인"],
       techColors: [
-        "bg-amber-100 text-amber-700",
-        "bg-blue-100 text-blue-700",
-        "bg-green-100 text-green-700",
+        "bg-gray-100 text-gray-700",
+        "bg-gray-200 text-gray-800",
+        "bg-gray-100 text-gray-700",
       ],
       detailImages: [
         gatuImage1,
@@ -127,9 +127,9 @@ export default function Projects() {
       image: ndImage2,
       technologies: ["조명 설계 & 색온도 컨트롤", "IoT / 스마트 다이닝", "브랜드 경험 디자인"],
       techColors: [
-        "bg-blue-100 text-blue-700",
-        "bg-green-100 text-green-700",
-        "bg-purple-100 text-purple-700",
+        "bg-gray-100 text-gray-700",
+        "bg-gray-200 text-gray-800",
+        "bg-gray-100 text-gray-700",
       ],
       detailImages: [
         ndImage1,
@@ -154,9 +154,9 @@ export default function Projects() {
       image: cookingImage6,
       technologies: ["컬러 중심 설계", "위생적 디자인", "방송촬영 공간"],
       techColors: [
-        "bg-emerald-100 text-emerald-700",
         "bg-gray-100 text-gray-700",
-        "bg-purple-100 text-purple-700",
+        "bg-gray-200 text-gray-800",
+        "bg-gray-100 text-gray-700",
       ],
       detailImages: [
         cookingImage1,
@@ -181,9 +181,9 @@ export default function Projects() {
       image: cafeImage1,
       technologies: ["바이오필릭 디자인", "미드센추리 모던", "복지 공간 설계"],
       techColors: [
-        "bg-green-100 text-green-700",
-        "bg-amber-100 text-amber-700",
-        "bg-blue-100 text-blue-700",
+        "bg-gray-100 text-gray-700",
+        "bg-gray-200 text-gray-800",
+        "bg-gray-100 text-gray-700",
       ],
       detailImages: [
         cafeImage1,
@@ -207,9 +207,9 @@ export default function Projects() {
       image: incheonImage3,
       technologies: ["조명 설계", "우드 스킴", "가성비 디자인"],
       techColors: [
-        "bg-amber-100 text-amber-700",
-        "bg-green-100 text-green-700",
-        "bg-blue-100 text-blue-700",
+        "bg-gray-100 text-gray-700",
+        "bg-gray-200 text-gray-800",
+        "bg-gray-100 text-gray-700",
       ],
       detailImages: [
         incheonImage1,
@@ -233,9 +233,9 @@ export default function Projects() {
       image: ginsengImage3,
       technologies: ["건축+인테리어+스타일링", "설계의도구현(감리)", "공간 브랜딩"],
       techColors: [
-        "bg-amber-100 text-amber-700",
-        "bg-green-100 text-green-700",
-        "bg-blue-100 text-blue-700",
+        "bg-gray-100 text-gray-700",
+        "bg-gray-200 text-gray-800",
+        "bg-gray-100 text-gray-700",
       ],
       detailImages: [
         ginsengImage1,
