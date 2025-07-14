@@ -119,9 +119,9 @@ export default function About() {
                     const element = document.getElementById("projects");
                     if (element) element.scrollIntoView({ behavior: "smooth" });
                   }}
-                  className="bg-blue-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
+                  className="bg-black text-white px-6 py-3 rounded-sm font-medium hover:bg-gray-800 transition-colors"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
                 >
                   프로젝트 보기
                 </motion.button>
@@ -130,9 +130,9 @@ export default function About() {
                     const element = document.getElementById("contact");
                     if (element) element.scrollIntoView({ behavior: "smooth" });
                   }}
-                  className="border border-gray-300 text-gray-700 px-6 py-3 rounded-lg font-medium hover:bg-gray-50 transition-colors"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
+                  className="border border-gray-400 text-gray-700 px-6 py-3 rounded-sm font-medium hover:border-gray-600 hover:text-gray-900 transition-colors"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
                 >
                   연락하기
                 </motion.button>
@@ -148,27 +148,18 @@ export default function About() {
             viewport={{ once: true }}
           >
             <motion.div
-              className="relative group"
+              className="relative"
               whileHover={{ scale: 1.02 }}
               transition={{ duration: 0.3 }}
             >
-              {/* 배경 장식 효과 */}
-              <div className="absolute -inset-4 bg-gradient-to-r from-blue-600/20 to-purple-600/20 rounded-3xl blur-xl opacity-75 group-hover:opacity-100 transition-opacity duration-300"></div>
-              <div className="w-96 h-[500px] bg-gradient-to-br from-gray-100 to-gray-200 rounded-2xl overflow-hidden shadow-2xl">
+              <div className="w-96 h-[500px] bg-gray-100 rounded-lg overflow-hidden shadow-lg">
                 <motion.img
                   src={profileImage}
                   alt="원혜령 프로필"
-                  className="w-full h-full object-cover relative z-10"
+                  className="w-full h-full object-cover"
                   whileHover={{ scale: 1.05 }}
                   transition={{ duration: 0.5 }}
                 />
-                
-                {/* 프레임 장식 */}
-                <div className="absolute inset-0 border-2 border-white/20 rounded-2xl z-20 pointer-events-none"></div>
-                <div className="absolute -top-2 -left-2 w-6 h-6 border-l-2 border-t-2 border-blue-400 rounded-tl-lg z-30"></div>
-                <div className="absolute -top-2 -right-2 w-6 h-6 border-r-2 border-t-2 border-purple-400 rounded-tr-lg z-30"></div>
-                <div className="absolute -bottom-2 -left-2 w-6 h-6 border-l-2 border-b-2 border-purple-400 rounded-bl-lg z-30"></div>
-                <div className="absolute -bottom-2 -right-2 w-6 h-6 border-r-2 border-b-2 border-blue-400 rounded-br-lg z-30"></div>
               </div>
             </motion.div>
           </motion.div>

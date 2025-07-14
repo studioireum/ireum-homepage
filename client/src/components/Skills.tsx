@@ -21,31 +21,31 @@ export default function Services() {
     {
       title: "건축 & 설계",
       icon: "fas fa-building",
-      iconColor: "text-blue-500",
+      iconColor: "text-gray-700",
       skills: [
-        { name: "공간 설계", percentage: 95, color: "bg-blue-500" },
-        { name: "건축 기획", percentage: 90, color: "bg-blue-500" },
-        { name: "도면 작성", percentage: 88, color: "bg-blue-500" },
+        { name: "공간 설계", percentage: 95, color: "bg-gray-800" },
+        { name: "건축 기획", percentage: 90, color: "bg-gray-800" },
+        { name: "도면 작성", percentage: 88, color: "bg-gray-800" },
       ],
     },
     {
       title: "인테리어 & 디자인",
       icon: "fas fa-palette",
-      iconColor: "text-teal-500",
+      iconColor: "text-gray-700",
       skills: [
-        { name: "공간 디자인", percentage: 95, color: "bg-teal-500" },
-        { name: "인테리어 PM", percentage: 92, color: "bg-teal-500" },
-        { name: "컬러 & 소재", percentage: 90, color: "bg-teal-500" },
+        { name: "공간 디자인", percentage: 95, color: "bg-gray-800" },
+        { name: "인테리어 PM", percentage: 92, color: "bg-gray-800" },
+        { name: "컬러 & 소재", percentage: 90, color: "bg-gray-800" },
       ],
     },
     {
       title: "브랜딩 & 기획",
       icon: "fas fa-lightbulb",
-      iconColor: "text-indigo-500",
+      iconColor: "text-gray-700",
       skills: [
-        { name: "브랜드 전략", percentage: 88, color: "bg-indigo-500" },
-        { name: "공간 브랜딩", percentage: 95, color: "bg-indigo-500" },
-        { name: "문화 기획", percentage: 85, color: "bg-indigo-500" },
+        { name: "브랜드 전략", percentage: 88, color: "bg-gray-800" },
+        { name: "공간 브랜딩", percentage: 95, color: "bg-gray-800" },
+        { name: "문화 기획", percentage: 85, color: "bg-gray-800" },
       ],
     },
   ];
@@ -117,7 +117,7 @@ export default function Services() {
           {skillCategories.map((category, categoryIndex) => (
             <motion.div
               key={category.title}
-              className="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300"
+              className="bg-white p-8 rounded-sm shadow-md hover:shadow-lg transition-shadow duration-300 border border-gray-100"
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: categoryIndex * 0.2 }}
@@ -126,17 +126,11 @@ export default function Services() {
             >
               <div className="text-center mb-6">
                 <motion.div
-                  className={`w-16 h-16 ${
-                    category.title === "건축 & 설계"
-                      ? "bg-blue-100"
-                      : category.title === "인테리어 & 디자인"
-                      ? "bg-teal-100"
-                      : "bg-indigo-100"
-                  } rounded-full flex items-center justify-center mx-auto mb-4`}
-                  whileHover={{ scale: 1.1, rotate: 360 }}
-                  transition={{ duration: 0.5 }}
+                  className="w-16 h-16 bg-gray-100 rounded-sm flex items-center justify-center mx-auto mb-4 border border-gray-200"
+                  whileHover={{ scale: 1.05 }}
+                  transition={{ duration: 0.3 }}
                 >
-                  <i className={`${category.icon} text-3xl ${category.iconColor}`}></i>
+                  <i className={`${category.icon} text-2xl ${category.iconColor}`}></i>
                 </motion.div>
                 <h3 className="text-xl font-semibold text-gray-900">
                   {category.title}
