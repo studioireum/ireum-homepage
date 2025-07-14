@@ -39,6 +39,19 @@ import cafeImage9 from "@assets/songgagyeonggihoeg_55459_An_interior_3D_renderin
 import cafeImage10 from "@assets/신세계8층커피숍시안 (1)_1752480333542.png";
 import cafeImage11 from "@assets/신세계8층커피숍시안 (3)_1752480333542.png";
 
+// 인천대 학생식당 이미지들
+import incheonImage1 from "@assets/15_1752481162966.png";
+import incheonImage2 from "@assets/11_1752481162967.png";
+import incheonImage3 from "@assets/13_1752481162967.png";
+import incheonImage4 from "@assets/14-2_1752481162968.png";
+import incheonImage5 from "@assets/06_1752481177095.png";
+import incheonImage6 from "@assets/07_1752481177096.png";
+import incheonImage7 from "@assets/10_1752481177096.png";
+import incheonImage8 from "@assets/01_1752481185683.png";
+import incheonImage9 from "@assets/02_1752481185684.png";
+import incheonImage10 from "@assets/03_1752481185685.png";
+import incheonImage11 from "@assets/04_1752481185685.png";
+
 interface Project {
   title: string;
   description: string;
@@ -144,17 +157,30 @@ export default function Projects() {
       fullDescription: "신세계백화점 영등포점 지하 1층 직원식당 내 카페 리모델링 프로젝트입니다. '한 잔의 커피가 공간을 완성하도록 설계'한다는 미션으로 직원 복지 개선과 감성적 휴식 공간을 제공하는 것이 핵심 목표였습니다.\n\n주요 작업 내용:\n• 바이오필릭 디자인: 실내 수직정원, 그린월, 대형 벤자민 트리 등 자연 요소 적극 도입\n• 미드센추리 모던 스타일: 따뜻한 우드톤과 복고적 편안함으로 힐링 분위기 연출\n• 동선 최적화: 배식과 퇴식을 고려한 효율적인 픽업/리턴존 설계\n• 조명 디자인: 간접조명과 펜던트 조명으로 시각적 리듬 강조, 아치형 니치 조명으로 포인트 연출\n• 감성 복지 공간: '잠깐 내가 왕이 되는 시간'이라는 컨셉으로 직원들의 심리적 안정감과 만족도 향상\n• 브랜드 연계: 신세계 브랜드 가치와 연결되는 감성 플랫폼 역할\n\n디자인 철학:\n'사용자의 움직임이 곧 공간의 디자인'이라는 철학으로 최종 사용자인 직원들의 동선과 감각을 중심으로 한 공간 주도형 설계를 적용했습니다. 단순한 카페가 아닌 직원 복지의 얼굴이 되는 공간으로 기획했습니다.",
     },
     {
-      title: "제주 문화예술공간 '바람'",
+      title: "인천대학교 학생식당",
       description:
-        "제주의 자연과 문화적 정체성을 현대적 감각으로 재해석한 복합문화공간으로, 지역성과 보편성이 조화된 공간 브랜딩을 구현했습니다.",
-      image:
-        "https://images.unsplash.com/photo-1544986581-efac024faf62?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=400",
-      technologies: ["문화공간 기획", "지역 브랜딩", "자연 친화적 디자인"],
+        "인천대 기숙사 내 학생식당으로 '슬세권 식당'을 심플하게 구현했습니다. 가정과 같은 아늑한 분위기를 연출하기 위한 펜던트 조명과 전구색 색온도, 우드 스킴으로 내추럴한 정서를 연출하고, 네온사인 포인트로 젊은 감각을 더한 가성비 높은 공간입니다.",
+      image: incheonImage3,
+      technologies: ["조명 설계", "우드 스킴", "가성비 디자인"],
       techColors: [
+        "bg-amber-100 text-amber-700",
         "bg-green-100 text-green-700",
         "bg-blue-100 text-blue-700",
-        "bg-orange-100 text-orange-700",
       ],
+      detailImages: [
+        incheonImage1,
+        incheonImage2,
+        incheonImage3,
+        incheonImage4,
+        incheonImage5,
+        incheonImage6,
+        incheonImage7,
+        incheonImage8,
+        incheonImage9,
+        incheonImage10,
+        incheonImage11
+      ],
+      fullDescription: "인천대학교 기숙사 내 학생식당 리모델링 프로젝트입니다. 학생들이 편하게 찾는 '슬세권 식당'을 심플하고 아늑하게 구현하는 것이 주요 목표였습니다.\n\n주요 작업 내용:\n• 가족적 분위기: 가정과 같은 아늑한 식당 분위기 연출을 위한 공간 구성\n• 조명 계획: 펜던트 조명과 전구색 색온도로 따뜻하고 편안한 분위기 조성\n• 우드 스킴: 내추럴한 정서 연출을 위한 원목 소재 적극 활용\n• 색채 계획: 큰 공간을 아늑하게 구현할 수 있는 효과적인 색채 조합\n• 젊은 감각: 네온사인을 포인트로 활용한 MZ세대 친화적 요소 도입\n• 가성비 설계: 제한된 예산 내에서 최대 효과를 낼 수 있는 효율적 설계\n• 동선 최적화: 학생들의 식사 패턴을 고려한 배치와 좌석 구성\n\n디자인 철학:\n학생들에게 '집 같은 편안함'을 제공하면서도 젊고 트렌디한 감각을 잃지 않는 균형잡힌 공간을 목표로 했습니다. 제한된 예산으로도 충분히 매력적인 공간을 만들 수 있다는 것을 보여주는 가성비 인테리어의 모범 사례입니다.",
     },
     {
       title: "테헤란로 프리미엄 오피스 로비",
