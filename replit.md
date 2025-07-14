@@ -147,6 +147,12 @@ Changelog:
   - Enhanced all sections with advanced 3D text effects and micro-interactions
   - Integrated chatbot into main application for real-time customer support
   - Added comprehensive error handling for API quota limitations
+- July 14, 2025. Enhanced admin system and UI improvements
+  - Implemented secure admin page with password authentication (1101979000)
+  - Added comprehensive message archive system with search and export
+  - Improved chatbot UI with "상담" label for better user clarity
+  - Removed overlapping UI elements between chatbot and admin functions
+  - Added professional admin dashboard with statistics and message management
 ```
 
 ## User Preferences

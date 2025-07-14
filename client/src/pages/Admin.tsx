@@ -25,8 +25,8 @@ export default function Admin() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedMessage, setSelectedMessage] = useState<Message | null>(null);
 
-  // 관리자 비밀번호 - 원하시는 비밀번호로 변경하세요
-  const ADMIN_PASSWORD = "your_password_here"; // 이 부분을 원하는 비밀번호로 변경
+  // 관리자 비밀번호
+  const ADMIN_PASSWORD = "1101979000";
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
