@@ -10,7 +10,7 @@ interface ContactMessage {
 export async function sendContactEmail(contactData: ContactMessage): Promise<boolean> {
   try {
     // Gmail SMTP 설정
-    const transporter = nodemailer.createTransporter({
+    const transporter = nodemailer.createTransport({
       service: 'gmail',
       auth: {
         user: process.env.GMAIL_USER || 'your-email@gmail.com',

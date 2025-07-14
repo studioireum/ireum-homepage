@@ -31,50 +31,25 @@ export default function Contact() {
     setIsSubmitting(true);
 
     try {
-      // Formspree를 사용한 이메일 전송 (가장 간단하고 안정적)
-      const formspreeResponse = await fetch('https://formspree.io/f/xgveqgpq', {
+      // 직접 서버 API로 이메일 전송
+      const response = await fetch('/api/contact', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          subject: formData.subject,
-          message: formData.message,
-          _replyto: formData.email,
-          _subject: `[STUDIO IREUM 웹사이트] ${formData.subject}`,
-          _template: 'table'
-        }),
+        body: JSON.stringify(formData),
       });
 
-      if (formspreeResponse.ok) {
+      const result = await response.json();
+
+      if (response.ok) {
         toast({
           title: "메시지가 전송되었습니다!",
-          description: "whr0216@naver.com으로 메시지가 전송되었습니다. 빠른 시일 내에 답변드리겠습니다.",
+          description: result.message || "메시지가 접수되었습니다. 빠른 시일 내에 연락드리겠습니다.",
         });
         setFormData({ name: "", email: "", subject: "", message: "" });
       } else {
-        // Formspree가 실패하면 서버 API 사용
-        const response = await fetch('/api/contact', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(formData),
-        });
-
-        const result = await response.json();
-
-        if (response.ok) {
-          toast({
-            title: "메시지가 접수되었습니다!",
-            description: "메시지가 기록되었습니다. 빠른 시일 내에 연락드리겠습니다.",
-          });
-          setFormData({ name: "", email: "", subject: "", message: "" });
-        } else {
-          throw new Error(result.error || "서버 오류");
-        }
+        throw new Error(result.error || "서버 오류");
       }
     } catch (error) {
       console.error('Contact form error:', error);
@@ -348,15 +323,7 @@ export default function Contact() {
                     {isSubmitting ? "전송 중..." : "메시지 보내기"}
                   </Button>
                   
-                  <div className="text-center text-gray-400 text-sm">
-                    전송에 문제가 있으시면{" "}
-                    <a
-                      href="mailto:whr0216@naver.com?subject=STUDIO IREUM 프로젝트 문의&body=안녕하세요.%0A%0A문의사항:%0A%0A연락처:%0A"
-                      className="text-blue-400 hover:text-blue-300 underline"
-                    >
-                      직접 이메일 보내기
-                    </a>
-                  </div>
+
                 </div>
               </motion.div>
             </form>
