@@ -67,8 +67,7 @@ export default function Projects() {
       title: "직원식당 'ND' 리뉴얼",
       description:
         "명동 대기업 사옥 내 200평 규모 직원식당 리뉴얼 프로젝트로, 하루 1,500식을 소화하는 대규모 복지시설의 힐링‧웰니스 경험을 위한 브랜드 키컬러와 가변형 조닝을 적용한 통합 공간 디자인입니다.",
-      image:
-        "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=400",
+      image: ndImage2,
       technologies: ["조명 설계 & 색온도 컨트롤", "IoT / 스마트 다이닝", "브랜드 경험 디자인"],
       techColors: [
         "bg-blue-100 text-blue-700",
