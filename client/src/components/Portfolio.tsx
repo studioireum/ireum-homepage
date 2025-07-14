@@ -132,17 +132,31 @@ export default function Projects() {
       fullDescription: "명동에 위치한 대기업 사옥 내 직원식당 'ND' 리뉴얼 프로젝트입니다. 총 200평(약 660 ㎡)의 공간에서 하루 최대 1,500식을 소화해야 하는 대규모 복지 시설로, 브랜드의 키컬러와 따뜻한 정서를 담아 힐링‧웰니스 경험을 제공하는 것을 핵심 목표로 삼았습니다.\n\n주요 작업 내용:\n• 브랜드 키컬러(제이드 그린 & 웜 그레이)를 주조색으로 설정하고, 가구·텍스타일에 단계적 그라데이션 적용\n• 가변 색온도 조명(2700-5000 K Tunable White)과 간접광 조합으로 시간대별 '활력 ↔ 휴식' 분위기 전환\n• 순환형 뷔페 라인 + 스마트 키오스크 + 트레이 반환 로봇 도입으로 피크 타임 원활한 흐름 유지\n• 바이오필릭 요소: 실내 수직정원·아로마 테라피 존·천연 목재·저 VOC 도료로 오감 힐링 강화\n• 흡음 천장패널·소음 차단 벽체로 1,500명 규모의 잔향 및 소음 최소화\n• IoT 센서 기반 HVAC·조명 자동 제어, 에너지 모니터링 시스템으로 친환경·저비용 운영 실현\n\n아쉬웠던 점:\n기존 설비층 고가(높이) 한계로 대형 천창을 계획대로 설치하지 못해, 자연채광 대신 간접조명 비중을 높여야 했던 점이 가장 아쉬웠습니다.",
     },
     {
-      title: "AR 공간 시뮬레이션 앱",
+      title: "농수산물공사 쿠킹스튜디오",
       description:
-        "증강현실 기술을 활용하여 실제 공간에서 가상의 인테리어와 가구 배치를 미리 체험할 수 있는 모바일 애플리케이션입니다.",
-      image:
-        "https://images.unsplash.com/photo-1617802690992-15d93263d3a9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=400",
-      technologies: ["AR/VR", "Unity", "Mobile App"],
+        "음식업 소상공인을 위한 쿠킹클래스 공간으로, 민트와 화이트의 청량하고 깨끗한 컬러에 블랙 포인트로 강조한 깔끔하고 상큼한 공간입니다. 식음의 위생성과 MZ세대를 공략하는 청량함을 담아 시각적 하이라키에서 컬러를 최상위에 둔 가성비 높은 설계입니다.",
+      image: cookingImage6,
+      technologies: ["컬러 중심 설계", "위생적 디자인", "방송촬영 공간"],
       techColors: [
-        "bg-pink-100 text-pink-700",
-        "bg-indigo-100 text-indigo-700",
-        "bg-green-100 text-green-700",
+        "bg-emerald-100 text-emerald-700",
+        "bg-gray-100 text-gray-700",
+        "bg-purple-100 text-purple-700",
       ],
+      detailImages: [
+        cookingImage1,
+        cookingImage2,
+        cookingImage3,
+        cookingImage4,
+        cookingImage5,
+        cookingImage6,
+        cookingImage7,
+        cookingImage8,
+        cookingImage9,
+        cookingImage10,
+        cookingImage11,
+        cookingImage12
+      ],
+      fullDescription: "농수산물공사 소상공인 지원을 위한 쿠킹스튜디오 프로젝트입니다. 음식업을 하는 소상공인 대상 쿠킹클래스를 열어 소상공인을 돕고자 하는 취지로 조성된 공간입니다.\n\n주요 작업 내용:\n• 컬러 전략: 민트와 화이트의 청량하고 깨끗한 컬러 조합으로 위생적 이미지 구축\n• 포인트 컬러: 블랙을 주요 강조색으로 활용하여 공간의 시각적 강약 조절\n• MZ세대 타겟팅: 농수산물공사의 청량함을 담아 젊은 세대에게 어필하는 감각적 공간 연출\n• 시각적 하이라키: 컬러를 최상위에 둔 설계로 예산 제약 하에서도 강한 임팩트 구현\n• 다목적 공간 구성: 쿠킹클래스 존 외에 브로드캐스팅 존을 별도 구획하여 유튜브 등 방송촬영 가능\n• 네트워킹 공간: 식음사업자들의 교류를 위한 웨이팅 및 휴식 공간 배려\n• 위생성 강조: 식음업 특성상 청결함과 위생성을 시각적으로 부각시키는 마감재와 색채 계획\n\n디자인 철학:\n제한된 예산 내에서 컬러를 핵심 디자인 요소로 활용하여 최대한의 시각적 효과를 창출했습니다. 소상공인 지원이라는 공간의 목적성과 농수산물공사의 브랜드 가치를 조화시킨 실용적이면서도 감각적인 공간을 완성했습니다.",
     },
     {
       title: "신세계 직원식당 내 카페",
@@ -208,33 +222,6 @@ export default function Projects() {
         "bg-blue-100 text-blue-700",
         "bg-orange-100 text-orange-700",
       ],
-    },
-    {
-      title: "농수산물공사 쿠킹스튜디오",
-      description:
-        "음식업 소상공인을 위한 쿠킹클래스 공간으로, 민트와 화이트의 청량하고 깨끗한 컬러에 블랙 포인트로 강조한 깔끔하고 상큼한 공간입니다. 식음의 위생성과 MZ세대를 공략하는 청량함을 담아 시각적 하이라키에서 컬러를 최상위에 둔 가성비 높은 설계입니다.",
-      image: cookingImage6,
-      technologies: ["컬러 중심 설계", "위생적 디자인", "방송촬영 공간"],
-      techColors: [
-        "bg-emerald-100 text-emerald-700",
-        "bg-gray-100 text-gray-700",
-        "bg-purple-100 text-purple-700",
-      ],
-      detailImages: [
-        cookingImage1,
-        cookingImage2,
-        cookingImage3,
-        cookingImage4,
-        cookingImage5,
-        cookingImage6,
-        cookingImage7,
-        cookingImage8,
-        cookingImage9,
-        cookingImage10,
-        cookingImage11,
-        cookingImage12
-      ],
-      fullDescription: "농수산물공사 소상공인 지원을 위한 쿠킹스튜디오 프로젝트입니다. 음식업을 하는 소상공인 대상 쿠킹클래스를 열어 소상공인을 돕고자 하는 취지로 조성된 공간입니다.\n\n주요 작업 내용:\n• 컬러 전략: 민트와 화이트의 청량하고 깨끗한 컬러 조합으로 위생적 이미지 구축\n• 포인트 컬러: 블랙을 주요 강조색으로 활용하여 공간의 시각적 강약 조절\n• MZ세대 타겟팅: 농수산물공사의 청량함을 담아 젊은 세대에게 어필하는 감각적 공간 연출\n• 시각적 하이라키: 컬러를 최상위에 둔 설계로 예산 제약 하에서도 강한 임팩트 구현\n• 다목적 공간 구성: 쿠킹클래스 존 외에 브로드캐스팅 존을 별도 구획하여 유튜브 등 방송촬영 가능\n• 네트워킹 공간: 식음사업자들의 교류를 위한 웨이팅 및 휴식 공간 배려\n• 위생성 강조: 식음업 특성상 청결함과 위생성을 시각적으로 부각시키는 마감재와 색채 계획\n\n디자인 철학:\n제한된 예산 내에서 컬러를 핵심 디자인 요소로 활용하여 최대한의 시각적 효과를 창출했습니다. 소상공인 지원이라는 공간의 목적성과 농수산물공사의 브랜드 가치를 조화시킨 실용적이면서도 감각적인 공간을 완성했습니다.",
     },
   ];
 
