@@ -36,21 +36,8 @@ export default function MessagesDashboard() {
     }
   }, [showDashboard]);
 
-  // 관리자만 볼 수 있도록 숨김 처리 (키보드 단축키로만 접근)
-  useEffect(() => {
-    const handleKeyPress = (e: KeyboardEvent) => {
-      if (e.ctrlKey && e.shiftKey && e.key === 'M') {
-        setShowDashboard(true);
-      }
-    };
-    
-    window.addEventListener('keydown', handleKeyPress);
-    return () => window.removeEventListener('keydown', handleKeyPress);
-  }, []);
-
-  if (!showDashboard) {
-    return null; // 일반 사용자에게는 버튼을 보여주지 않음
-  }
+  // 더이상 필요하지 않음 - 관리자 페이지에서 메시지 관리
+  return null;
 
   return (
     <motion.div
