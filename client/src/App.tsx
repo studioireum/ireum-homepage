@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Home from "@/pages/Home";
 import NotFound from "@/pages/not-found";
 import Chatbot from "@/components/Chatbot";
+import MessagesDashboard from "@/components/MessagesDashboard";
 
 function Router() {
   return (
@@ -23,6 +24,7 @@ function App() {
         <Toaster />
         <Router />
         <Chatbot />
+        <MessagesDashboard />
       </TooltipProvider>
     </QueryClientProvider>
   );
