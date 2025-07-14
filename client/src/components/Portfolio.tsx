@@ -66,6 +66,22 @@ import cookingImage10 from "@assets/★20210609_161358_1752490065025.jpg";
 import cookingImage11 from "@assets/★20210609_161828_1752490065026.jpg";
 import cookingImage12 from "@assets/★20210609_162111_1752490065026.jpg";
 
+// 인삼하우스 전시관 이미지들
+import ginsengImage1 from "@assets/KakaoTalk_20250714_213504117_1752496564008.jpg";
+import ginsengImage2 from "@assets/20210801_095637_1752496564009.jpg";
+import ginsengImage3 from "@assets/20210801_085819_1752496879293.jpg";
+import ginsengImage4 from "@assets/20210801_100109_1752496879294.jpg";
+import ginsengImage5 from "@assets/20210801_100510_1752496879294.jpg";
+import ginsengImage6 from "@assets/20210801_100821_1752496879295.jpg";
+import ginsengImage7 from "@assets/20210801_101544_1752496879295.jpg";
+import ginsengImage8 from "@assets/20210801_165830_1752496879296.jpg";
+import ginsengImage9 from "@assets/20210801_170647_1752496879296.jpg";
+import ginsengImage10 from "@assets/20210801_170830_1752496879296.jpg";
+import ginsengImage11 from "@assets/20210801_174256-01_1752496879297.jpeg";
+import ginsengImage12 from "@assets/1626910802372_1752497142193.jpg";
+import ginsengImage13 from "@assets/IMG_1690_1752497148577.jpg";
+import ginsengImage14 from "@assets/KakaoTalk_20210811_105742729_05_1752497158369.jpg";
+
 interface Project {
   title: string;
   description: string;
@@ -211,17 +227,33 @@ export default function Projects() {
       fullDescription: "인천대학교 기숙사 내 학생식당 리모델링 프로젝트입니다. 학생들이 편하게 찾는 '슬세권 식당'을 심플하고 아늑하게 구현하는 것이 주요 목표였습니다.\n\n주요 작업 내용:\n• 가족적 분위기: 가정과 같은 아늑한 식당 분위기 연출을 위한 공간 구성\n• 조명 계획: 펜던트 조명과 전구색 색온도로 따뜻하고 편안한 분위기 조성\n• 우드 스킴: 내추럴한 정서 연출을 위한 원목 소재 적극 활용\n• 색채 계획: 큰 공간을 아늑하게 구현할 수 있는 효과적인 색채 조합\n• 젊은 감각: 네온사인을 포인트로 활용한 MZ세대 친화적 요소 도입\n• 가성비 설계: 제한된 예산 내에서 최대 효과를 낼 수 있는 효율적 설계\n• 동선 최적화: 학생들의 식사 패턴을 고려한 배치와 좌석 구성\n\n디자인 철학:\n학생들에게 '집 같은 편안함'을 제공하면서도 젊고 트렌디한 감각을 잃지 않는 균형잡힌 공간을 목표로 했습니다. 제한된 예산으로도 충분히 매력적인 공간을 만들 수 있다는 것을 보여주는 가성비 인테리어의 모범 사례입니다.",
     },
     {
-      title: "제주 문화예술공간 '바람'",
+      title: "인삼하우스 전시관",
       description:
-        "제주의 자연과 문화적 정체성을 현대적 감각으로 재해석한 복합문화공간으로, 지역성과 보편성이 조화된 공간 브랜딩을 구현했습니다.",
-      image:
-        "https://images.unsplash.com/photo-1544986581-efac024faf62?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=400",
-      technologies: ["문화공간 기획", "지역 브랜딩", "자연 친화적 디자인"],
+        "고속도로 금산휴게소 하행선에 위치한 전시관으로, 죽은 공간이었던 상품 판매장을 금산 인삼의 대표성을 드러내는 상징적 공간으로 탈바꿈시켰습니다. 거꾸로 매달린 거대한 나무 조형물로 인삼의 존재와 가치, 강렬함을 표현한 국내 최초 설계의도구현(감리) 계약 성공 프로젝트입니다.",
+      image: ginsengImage3,
+      technologies: ["건축+인테리어+스타일링", "설계의도구현(감리)", "공간 브랜딩"],
       techColors: [
+        "bg-amber-100 text-amber-700",
         "bg-green-100 text-green-700",
         "bg-blue-100 text-blue-700",
-        "bg-orange-100 text-orange-700",
       ],
+      detailImages: [
+        ginsengImage1,
+        ginsengImage2,
+        ginsengImage3,
+        ginsengImage4,
+        ginsengImage5,
+        ginsengImage6,
+        ginsengImage7,
+        ginsengImage8,
+        ginsengImage9,
+        ginsengImage10,
+        ginsengImage11,
+        ginsengImage12,
+        ginsengImage13,
+        ginsengImage14
+      ],
+      fullDescription: "고속도로 금산휴게소 하행선에 위치한 인삼하우스 전시관 프로젝트입니다. 기존에 상품을 판매하던 장소였으나 금산의 인삼 대표성을 드러내지 못하는 죽은 공간이었습니다.\n\n클라이언트 요구사항:\n• 금산을 대표하는 인삼을 소개하는 첫 인상이 되는 공간\n• 밖에서 봤을 때 들어가고 싶게 만드는 매력적인 외관\n• 인삼의 가치와 중요성을 체감할 수 있는 공간\n\n핵심 디자인 솔루션:\n• 인삼을 상징하는 커다란 나무 조형물을 거꾸로 매달아 인삼 뿌리의 형상 구현\n• 인삼의 존재감, 가치, 강렬함을 시각적으로 표현하는 상징적 설치물\n• 방문객의 호기심을 자극하는 독특하고 인상적인 공간 연출\n\n프로젝트 특징:\n• 건축+인테리어+스타일링+설계의도구현(감리) 전 과정 통합 진행\n• 설계의도구현(감리): 인테리어 분야에서 가져올 수 있는 감리 형태로 국내 최초 계약 성공\n• 상징적 의미: 인테리어 감리 영역 개척의 선구적 프로젝트\n\n디자인 철학:\n공간이 단순한 전시관이 아닌 '금산 인삼의 얼굴'이 되도록 브랜딩 관점에서 접근했습니다. 거꾸로 매달린 나무라는 파격적인 아이디어로 방문객들에게 강한 인상을 남기고, 금산 인삼에 대한 호기심과 관심을 불러일으키는 것이 핵심 목표였습니다.",
     },
   ];
 
