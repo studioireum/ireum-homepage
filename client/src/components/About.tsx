@@ -148,18 +148,27 @@ export default function About() {
             viewport={{ once: true }}
           >
             <motion.div
-              className="relative"
+              className="relative group"
               whileHover={{ scale: 1.02 }}
               transition={{ duration: 0.3 }}
             >
-              <div className="w-80 h-96 bg-gradient-to-br from-gray-100 to-gray-200 rounded-2xl overflow-hidden">
+              {/* 배경 장식 효과 */}
+              <div className="absolute -inset-4 bg-gradient-to-r from-blue-600/20 to-purple-600/20 rounded-3xl blur-xl opacity-75 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <div className="w-96 h-[500px] bg-gradient-to-br from-gray-100 to-gray-200 rounded-2xl overflow-hidden shadow-2xl">
                 <motion.img
                   src={profileImage}
                   alt="원혜령 프로필"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover relative z-10"
                   whileHover={{ scale: 1.05 }}
                   transition={{ duration: 0.5 }}
                 />
+                
+                {/* 프레임 장식 */}
+                <div className="absolute inset-0 border-2 border-white/20 rounded-2xl z-20 pointer-events-none"></div>
+                <div className="absolute -top-2 -left-2 w-6 h-6 border-l-2 border-t-2 border-blue-400 rounded-tl-lg z-30"></div>
+                <div className="absolute -top-2 -right-2 w-6 h-6 border-r-2 border-t-2 border-purple-400 rounded-tr-lg z-30"></div>
+                <div className="absolute -bottom-2 -left-2 w-6 h-6 border-l-2 border-b-2 border-purple-400 rounded-bl-lg z-30"></div>
+                <div className="absolute -bottom-2 -right-2 w-6 h-6 border-r-2 border-b-2 border-blue-400 rounded-br-lg z-30"></div>
               </div>
             </motion.div>
           </motion.div>
