@@ -44,17 +44,17 @@ export default function Contact() {
     {
       icon: "fas fa-envelope",
       title: "이메일",
-      content: "studio@spacebranding.co.kr",
+      content: "whr0216@naver.com",
     },
     {
       icon: "fas fa-phone",
       title: "전화번호",
-      content: "+82 10-1234-5678",
+      content: "02-2272-7077",
     },
     {
       icon: "fas fa-map-marker-alt",
       title: "위치",
-      content: "서울, 대한민국",
+      content: "서울 마포구 양화진길 41",
     },
   ];
 
