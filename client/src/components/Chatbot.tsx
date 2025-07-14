@@ -105,7 +105,7 @@ export default function Chatbot() {
       >
         <motion.button
           onClick={() => setIsOpen(!isOpen)}
-          className="w-16 h-16 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full shadow-2xl flex items-center justify-center"
+          className="w-16 h-16 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full shadow-2xl flex flex-col items-center justify-center"
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
           animate={{
@@ -117,7 +117,14 @@ export default function Chatbot() {
           }}
           transition={{ duration: 2, repeat: Infinity }}
         >
-          {isOpen ? <X size={24} /> : <MessageCircle size={24} />}
+          {isOpen ? (
+            <X size={24} />
+          ) : (
+            <>
+              <Bot size={20} />
+              <span className="text-xs font-medium mt-0.5">상담</span>
+            </>
+          )}
         </motion.button>
       </motion.div>
 

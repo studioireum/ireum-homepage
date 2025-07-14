@@ -36,18 +36,20 @@ export default function MessagesDashboard() {
     }
   }, [showDashboard]);
 
+  // 관리자만 볼 수 있도록 숨김 처리 (키보드 단축키로만 접근)
+  useEffect(() => {
+    const handleKeyPress = (e: KeyboardEvent) => {
+      if (e.ctrlKey && e.shiftKey && e.key === 'M') {
+        setShowDashboard(true);
+      }
+    };
+    
+    window.addEventListener('keydown', handleKeyPress);
+    return () => window.removeEventListener('keydown', handleKeyPress);
+  }, []);
+
   if (!showDashboard) {
-    return (
-      <div className="fixed bottom-24 right-4 z-40">
-        <Button
-          onClick={() => setShowDashboard(true)}
-          className="bg-blue-600 hover:bg-blue-700 text-white rounded-lg px-4 py-2 shadow-lg text-sm"
-        >
-          <i className="fas fa-envelope mr-1"></i>
-          메시지 확인
-        </Button>
-      </div>
-    );
+    return null; // 일반 사용자에게는 버튼을 보여주지 않음
   }
 
   return (
