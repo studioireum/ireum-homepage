@@ -31,31 +31,31 @@ export default function Contact() {
     setIsSubmitting(true);
 
     try {
-      // EmailJS를 사용한 직접 이메일 전송
-      const templateParams = {
-        from_name: formData.name,
-        from_email: formData.email,
-        subject: formData.subject,
-        message: formData.message,
-        to_email: 'whr0216@naver.com',
-        reply_to: formData.email,
-      };
+      // Formspree를 사용한 이메일 전송 (가장 간단하고 안정적)
+      const formspreeResponse = await fetch('https://formspree.io/f/xgveqgpq', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          subject: formData.subject,
+          message: formData.message,
+          _replyto: formData.email,
+          _subject: `[STUDIO IREUM 웹사이트] ${formData.subject}`,
+          _template: 'table'
+        }),
+      });
 
-      // EmailJS 서비스 ID, 템플릿 ID, 공개 키
-      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_5z7al9l';
-      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_t1n05es';
-      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'KMiGeXUpDOoQK0lks';
-
-      if (serviceId && templateId && publicKey) {
-        await emailjs.send(serviceId, templateId, templateParams, publicKey);
-        
+      if (formspreeResponse.ok) {
         toast({
           title: "메시지가 전송되었습니다!",
           description: "whr0216@naver.com으로 메시지가 전송되었습니다. 빠른 시일 내에 답변드리겠습니다.",
         });
         setFormData({ name: "", email: "", subject: "", message: "" });
       } else {
-        // EmailJS 설정이 없으면 기존 서버 API 사용
+        // Formspree가 실패하면 서버 API 사용
         const response = await fetch('/api/contact', {
           method: 'POST',
           headers: {
@@ -334,18 +334,30 @@ export default function Contact() {
                 transition={{ duration: 0.5, delay: 0.5 }}
                 viewport={{ once: true }}
               >
-                <Button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full bg-primary hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-300 flex items-center justify-center"
-                >
-                  {isSubmitting ? (
-                    <i className="fas fa-spinner fa-spin mr-2"></i>
-                  ) : (
-                    <i className="fas fa-paper-plane mr-2"></i>
-                  )}
-                  {isSubmitting ? "전송 중..." : "메시지 보내기"}
-                </Button>
+                <div className="space-y-3">
+                  <Button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="w-full bg-primary hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-300 flex items-center justify-center"
+                  >
+                    {isSubmitting ? (
+                      <i className="fas fa-spinner fa-spin mr-2"></i>
+                    ) : (
+                      <i className="fas fa-paper-plane mr-2"></i>
+                    )}
+                    {isSubmitting ? "전송 중..." : "메시지 보내기"}
+                  </Button>
+                  
+                  <div className="text-center text-gray-400 text-sm">
+                    전송에 문제가 있으시면{" "}
+                    <a
+                      href="mailto:whr0216@naver.com?subject=STUDIO IREUM 프로젝트 문의&body=안녕하세요.%0A%0A문의사항:%0A%0A연락처:%0A"
+                      className="text-blue-400 hover:text-blue-300 underline"
+                    >
+                      직접 이메일 보내기
+                    </a>
+                  </div>
+                </div>
               </motion.div>
             </form>
           </motion.div>
