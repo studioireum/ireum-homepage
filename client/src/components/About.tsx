@@ -55,7 +55,7 @@ export default function About() {
           >
             <div className="space-y-6">
               <motion.h1 
-                className="text-4xl md:text-5xl font-bold text-gray-900 leading-tight"
+                className="text-4xl md:text-5xl font-bold text-gray-900 leading-tight font-display"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8 }}
@@ -63,21 +63,21 @@ export default function About() {
               >
                 안녕하세요,
                 <br />
-                <span className="text-blue-600">저는 원혜령</span>
+                <span className="gradient-luxury text-3d">저는 원혜령</span>
                 <br />
                 입니다
               </motion.h1>
               
               <motion.p 
-                className="text-lg text-gray-600 leading-relaxed max-w-lg"
+                className="text-lg text-gray-600 leading-relaxed max-w-lg font-korean"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.2 }}
                 viewport={{ once: true }}
               >
-                AI 기술과 Space Branding을 결합하여 혁신적인
+                <span className="font-semibold text-gray-800">(주)디자인다</span> 및 <span className="font-semibold text-gray-800">"스튜디오 이름"</span> 대표로서
                 <br />
-                공간 솔루션을 만드는 전문가입니다.
+                <span className="gradient-text">AI 기술과 Space Branding</span>을 결합하여 혁신적인 공간 솔루션을 만드는 전문가입니다.
               </motion.p>
 
               <motion.div 

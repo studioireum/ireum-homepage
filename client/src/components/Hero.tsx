@@ -132,24 +132,24 @@ export default function Hero() {
           transition={{ duration: 0.8 }}
         >
           <motion.h1
-            className="text-5xl md:text-7xl font-bold mb-6 leading-tight"
+            className="text-5xl md:text-7xl font-bold mb-6 leading-tight font-display"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            Space Branding
+            <span className="text-3d text-shadow-luxury">Space Branding</span>
             <br />
-            <span className="gradient-text">Studio</span>
+            <span className="gradient-luxury neon-glow">Studio</span>
           </motion.h1>
 
           <motion.p
-            className="text-xl md:text-2xl mb-8 text-gray-100 max-w-3xl mx-auto"
+            className="text-xl md:text-2xl mb-8 text-gray-100 max-w-3xl mx-auto font-korean text-shadow-glow"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
           >
-            건축+인테리어+브랜딩을 통해 공간에 의미와 가치를 부여하고,
-            <br />새로운 공간문화를 만들어갑니다.
+            <span className="font-semibold">건축+인테리어+브랜딩</span>을 통해 공간에 의미와 가치를 부여하고,
+            <br />새로운 <span className="gradient-luxury">공간문화</span>를 만들어갑니다.
           </motion.p>
 
           <motion.div
@@ -160,7 +160,7 @@ export default function Hero() {
           >
             <motion.button
               onClick={() => scrollToSection("projects")}
-              className="bg-primary hover:bg-orange-600 text-white px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 shadow-lg"
+              className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 shadow-lg hover-lift hover-glow"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -168,7 +168,7 @@ export default function Hero() {
             </motion.button>
             <motion.button
               onClick={() => scrollToSection("contact")}
-              className="border-2 border-white text-white hover:bg-white hover:text-gray-900 px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300"
+              className="border-2 border-white text-white hover:bg-white hover:text-gray-900 px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 hover-lift"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >

@@ -262,11 +262,11 @@ export default function Projects() {
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-            프로젝트
+          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 font-display text-3d">
+            <span className="gradient-luxury">프로젝트</span>
           </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            AI 기술과 Space Branding을 결합한 혁신적인 프로젝트들을 소개합니다.
+          <p className="text-xl text-gray-600 max-w-3xl mx-auto font-korean">
+            <span className="font-semibold text-gray-800">AI 기술과 Space Branding</span>을 결합한 혁신적인 <span className="gradient-text">프로젝트들</span>을 소개합니다.
           </p>
         </motion.div>
 
@@ -274,7 +274,7 @@ export default function Projects() {
           {projects.map((project, index) => (
             <motion.div
               key={project.title}
-              className="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300"
+              className="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 hover-lift card-3d"
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: index * 0.2 }}
@@ -292,10 +292,10 @@ export default function Projects() {
               </div>
 
               <div className="p-6">
-                <h3 className="text-xl font-semibold text-gray-900 mb-3">
+                <h3 className="text-xl font-semibold text-gray-900 mb-3 font-korean">
                   {project.title}
                 </h3>
-                <p className="text-gray-600 mb-4">{project.description}</p>
+                <p className="text-gray-600 mb-4 font-korean">{project.description}</p>
 
                 <div className="flex flex-wrap gap-2 mb-4">
                   {project.technologies.map((tech, techIndex) => (

@@ -114,9 +114,11 @@ export default function Contact() {
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">연락하기</h2>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-            새로운 프로젝트나 협업 기회에 대해 이야기해보세요!
+          <h2 className="text-4xl md:text-5xl font-bold mb-6 font-display text-3d">
+            <span className="gradient-luxury">연락하기</span>
+          </h2>
+          <p className="text-xl text-gray-300 max-w-3xl mx-auto font-korean text-shadow-glow">
+            새로운 <span className="neon-glow">프로젝트나 협업 기회</span>에 대해 이야기해보세요!
           </p>
         </motion.div>
 
@@ -129,7 +131,7 @@ export default function Contact() {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <h3 className="text-2xl font-semibold mb-6">연락처 정보</h3>
+            <h3 className="text-2xl font-semibold mb-6 font-korean text-shadow-luxury">연락처 정보</h3>
 
             <div className="space-y-6">
               {contactInfo.map((info, index) => (
@@ -189,7 +191,7 @@ export default function Contact() {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <h3 className="text-2xl font-semibold mb-6">메시지 보내기</h3>
+            <h3 className="text-2xl font-semibold mb-6 font-korean text-shadow-luxury">메시지 보내기</h3>
             <form onSubmit={handleSubmit} className="space-y-6">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
