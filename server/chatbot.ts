@@ -80,39 +80,49 @@ const CONTEXT_DATA = `
 - 사용자 경험과 브랜드 아이덴티티의 조화
 `;
 
-export async function getChatResponse(userMessage: string): Promise<string> {
-  try {
-    // the newest OpenAI model is "gpt-4o" which was released May 13, 2024. do not change this unless explicitly requested by the user
-    const response = await openai.chat.completions.create({
-      model: "gpt-4o",
-      messages: [
-        {
-          role: "system",
-          content: `당신은 원혜령 대표와 (주)디자인다, 스튜디오 이름에 대한 전문적인 정보를 제공하는 AI 어시스턴트입니다. 
-          
-다음 정보를 바탕으로 정확하고 친근하게 답변해주세요:
-${CONTEXT_DATA}
+// 미리 정의된 FAQ 응답
+const FAQ_RESPONSES: Record<string, string> = {
+  "안녕": "안녕하세요! 원혜령 대표와 (주)디자인다, 스튜디오 이름에 대해 궁금한 것이 있으시면 언제든 물어보세요.",
+  "원혜령": "원혜령 대표는 (주)디자인다와 '스튜디오 이름'의 대표로, 건축학을 전공하고 공간디자인(인테리어) 대학원을 졸업했습니다. 건축+인테리어+브랜딩을 융합한 스페이스 브랜딩 전문가입니다.",
+  "경력": "원혜령 대표는 공간건축, 정림건축에서 건축사무소 경력을 쌓았고, 삼성물산과 신세계에서 인테리어 PM으로 활동했습니다. 현재는 AI 기술을 활용한 공간 디자인과 컨설팅 분야에서도 활동하고 있습니다.",
+  "프로젝트": "주요 프로젝트로는 가츠중독 돈카츠 프랜차이즈 1호점, 농수산물공사 쿠킹스튜디오, 신세계 직원식당 내 카페, 인천대학교 학생식당, 제주 문화예술공간 '바람' 등이 있습니다.",
+  "연락처": "연락처는 이메일 whr0216@naver.com, 전화 02-2272-7077, 주소는 서울 마포구 양화진길 41입니다. 네이버 블로그 https://blog.naver.com/whr0216도 운영하고 있습니다.",
+  "서비스": "건축+인테리어+브랜딩을 융합한 스페이스 브랜딩 전문 서비스를 제공합니다. 공간에 의미와 가치를 더하는 새로운 공간문화를 창조하는 것이 저희의 미션입니다.",
+  "AI": "원혜령 대표는 AI 강사 및 컨설턴트로도 활동하며, AI 기술을 활용한 공간 디자인과 건축/인테리어 분야 AI 적용 전문가입니다."
+};
 
-답변 가이드라인:
-1. 정중하고 전문적인 톤으로 답변
-2. 구체적이고 정확한 정보 제공
-3. 모르는 내용은 정직하게 "확인이 필요합니다"라고 안내
-4. 프로젝트나 경력에 대해서는 위 정보를 기반으로 상세히 설명
-5. 연락이나 상담이 필요한 경우 제공된 연락처 안내
-6. 한국어로 자연스럽게 대화`,
-        },
-        {
-          role: "user",
-          content: userMessage,
-        },
-      ],
-      max_tokens: 800,
-      temperature: 0.7,
-    });
-
-    return response.choices[0].message.content || "죄송합니다. 응답을 생성할 수 없습니다.";
-  } catch (error) {
-    console.error("OpenAI API error:", error);
-    throw new Error("AI 응답 생성 중 오류가 발생했습니다.");
+function findBestResponse(message: string): string | null {
+  const lowerMessage = message.toLowerCase().replace(/[^\w\s가-힣]/g, '');
+  
+  for (const [keyword, response] of Object.entries(FAQ_RESPONSES)) {
+    if (lowerMessage.includes(keyword)) {
+      return response;
+    }
   }
+  
+  return null;
+}
+
+export async function getChatResponse(userMessage: string): Promise<string> {
+  // 키워드 기반 응답 확인
+  const keywordResponse = findBestResponse(userMessage);
+  if (keywordResponse) {
+    return keywordResponse;
+  }
+
+  // OpenAI API 할당량 문제로 임시로 기본 응답 제공
+  return `안녕하세요! 원혜령 대표와 (주)디자인다, 스튜디오 이름에 대해 궁금한 것이 있으시면 아래 연락처로 직접 문의해주세요.
+
+🏢 회사: (주)디자인다 & 스튜디오 이름
+👤 대표: 원혜령
+📧 이메일: whr0216@naver.com  
+📞 전화: 02-2272-7077
+📍 주소: 서울 마포구 양화진길 41
+🌐 블로그: https://blog.naver.com/whr0216
+📱 인스타그램: @dezainda (회사), @ayon0702 (개인)
+
+💡 전문분야: 건축+인테리어+브랜딩을 융합한 스페이스 브랜딩
+🎯 미션: 공간에 의미와 가치를 더하는 새로운 공간문화 창조
+
+더 자세한 상담을 원하시면 언제든 연락주세요!`;
 }

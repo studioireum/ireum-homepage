@@ -49,7 +49,7 @@ export default function Chatbot() {
     setIsLoading(true);
 
     try {
-      const response = await apiRequest("/api/chat", {
+      const response = await fetch("/api/chat", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -58,6 +58,10 @@ export default function Chatbot() {
           message: input,
         }),
       });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
 
       const data = await response.json();
 
