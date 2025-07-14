@@ -1,5 +1,4 @@
 import { motion } from "framer-motion";
-import studioLogo from "@assets/가로워드마크_1752495437816.png";
 
 export default function Hero() {
   const scrollToSection = (sectionId: string) => {
@@ -141,14 +140,15 @@ export default function Hero() {
             <h1 className="text-5xl md:text-7xl font-bold mb-4 leading-tight font-display">
               <span className="text-white">Space Branding</span>
             </h1>
-            <motion.img
-              src={studioLogo}
-              alt="STUDIO IREUM"
-              className="h-16 md:h-20 mx-auto filter brightness-0 invert"
+            <motion.div
+              className="font-poppins text-3xl md:text-4xl text-white mx-auto flex items-center justify-center"
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, delay: 0.4 }}
-            />
+            >
+              <span className="font-normal">STUDIO</span>
+              <span className="font-bold ml-2">IREUM</span>
+            </motion.div>
           </motion.div>
 
           <motion.p
