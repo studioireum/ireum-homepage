@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { Lock, Eye, EyeOff } from "lucide-react";
 
 interface Message {
   id: number;
@@ -15,10 +16,35 @@ interface Message {
 }
 
 export default function Admin() {
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [authError, setAuthError] = useState("");
   const [messages, setMessages] = useState<Message[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedMessage, setSelectedMessage] = useState<Message | null>(null);
+
+  // 관리자 비밀번호 (실제 환경에서는 서버에서 검증해야 함)
+  const ADMIN_PASSWORD = "studio2025admin";
+
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (password === ADMIN_PASSWORD) {
+      setIsAuthenticated(true);
+      setAuthError("");
+      // 세션 저장
+      sessionStorage.setItem('adminAuth', 'true');
+    } else {
+      setAuthError("비밀번호가 올바르지 않습니다.");
+    }
+  };
+
+  const handleLogout = () => {
+    setIsAuthenticated(false);
+    sessionStorage.removeItem('adminAuth');
+    setPassword("");
+  };
 
   const fetchMessages = async () => {
     try {
@@ -34,8 +60,18 @@ export default function Admin() {
   };
 
   useEffect(() => {
-    fetchMessages();
+    // 세션에서 인증 상태 확인
+    const savedAuth = sessionStorage.getItem('adminAuth');
+    if (savedAuth === 'true') {
+      setIsAuthenticated(true);
+    }
   }, []);
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      fetchMessages();
+    }
+  }, [isAuthenticated]);
 
   const filteredMessages = messages.filter(message =>
     message.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -54,18 +90,96 @@ export default function Admin() {
     });
   };
 
+  // 인증되지 않은 경우 로그인 폼 표시
+  if (!isAuthenticated) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center py-8">
+        <motion.div
+          className="w-full max-w-md"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+        >
+          <Card className="shadow-xl">
+            <CardHeader className="text-center pb-4">
+              <div className="mx-auto mb-4 w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center">
+                <Lock className="w-8 h-8 text-primary" />
+              </div>
+              <CardTitle className="text-2xl font-bold text-gray-900">
+                관리자 로그인
+              </CardTitle>
+              <p className="text-gray-600 mt-2">
+                관리자 페이지에 접근하려면 비밀번호를 입력하세요
+              </p>
+            </CardHeader>
+            <CardContent>
+              <form onSubmit={handleLogin} className="space-y-4">
+                <div className="relative">
+                  <Input
+                    type={showPassword ? "text" : "password"}
+                    placeholder="관리자 비밀번호"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="pr-10"
+                    required
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                  >
+                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                  </button>
+                </div>
+                
+                {authError && (
+                  <motion.div
+                    className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm"
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                  >
+                    {authError}
+                  </motion.div>
+                )}
+                
+                <Button type="submit" className="w-full">
+                  <Lock className="w-4 h-4 mr-2" />
+                  로그인
+                </Button>
+              </form>
+            </CardContent>
+          </Card>
+          
+          <div className="mt-6 text-center text-sm text-gray-500">
+            <p>관리자 권한이 필요한 페이지입니다</p>
+          </div>
+        </motion.div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-gray-50 py-8">
       <div className="container mx-auto px-4">
         {/* Header */}
         <motion.div
-          className="mb-8"
+          className="mb-8 flex justify-between items-start"
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <h1 className="text-4xl font-bold text-gray-900 mb-2">관리자 페이지</h1>
-          <p className="text-gray-600">수신된 문의 메시지를 관리하고 답변할 수 있습니다.</p>
+          <div>
+            <h1 className="text-4xl font-bold text-gray-900 mb-2">관리자 페이지</h1>
+            <p className="text-gray-600">수신된 문의 메시지를 관리하고 답변할 수 있습니다.</p>
+          </div>
+          <Button
+            onClick={handleLogout}
+            variant="outline"
+            className="text-red-600 border-red-300 hover:bg-red-50"
+          >
+            <Lock className="w-4 h-4 mr-2" />
+            로그아웃
+          </Button>
         </motion.div>
 
         {/* Stats Cards */}

@@ -57,7 +57,7 @@ export default function Navigation() {
               { name: "서비스", id: "services", path: "/" },
               { name: "프로젝트", id: "projects", path: "/" },
               { name: "연락처", id: "contact", path: "/" },
-              { name: "관리자", id: "admin", path: "/admin", isAdmin: true },
+              { name: "관리자", id: "admin", path: "/admin", isAdmin: true, requireAuth: true },
             ].map((item) => (
               item.path === "/admin" ? (
                 <Link key={item.id} href={item.path}>
@@ -125,7 +125,7 @@ export default function Navigation() {
             { name: "서비스", id: "services", path: "/" },
             { name: "프로젝트", id: "projects", path: "/" },
             { name: "연락처", id: "contact", path: "/" },
-            { name: "관리자", id: "admin", path: "/admin", isAdmin: true },
+            { name: "관리자", id: "admin", path: "/admin", isAdmin: true, requireAuth: true },
           ].map((item) => (
             item.path === "/admin" ? (
               <Link key={item.id} href={item.path}>
