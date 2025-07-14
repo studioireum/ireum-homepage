@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
+import emailjs from '@emailjs/browser';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -30,33 +31,56 @@ export default function Contact() {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
-      });
+      // EmailJS를 사용한 직접 이메일 전송
+      const templateParams = {
+        from_name: formData.name,
+        from_email: formData.email,
+        subject: formData.subject,
+        message: formData.message,
+        to_email: 'whr0216@naver.com',
+        reply_to: formData.email,
+      };
 
-      const result = await response.json();
+      // EmailJS 서비스 ID, 템플릿 ID, 공개 키가 설정되어 있다면 EmailJS 사용
+      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
-      if (response.ok) {
+      if (serviceId && templateId && publicKey) {
+        await emailjs.send(serviceId, templateId, templateParams, publicKey);
+        
         toast({
           title: "메시지가 전송되었습니다!",
-          description: result.message || "빠른 시일 내에 답변드리겠습니다.",
+          description: "whr0216@naver.com으로 메시지가 전송되었습니다. 빠른 시일 내에 답변드리겠습니다.",
         });
         setFormData({ name: "", email: "", subject: "", message: "" });
       } else {
-        toast({
-          title: "전송 실패",
-          description: result.error || "메시지 전송에 실패했습니다.",
-          variant: "destructive",
+        // EmailJS 설정이 없으면 기존 서버 API 사용
+        const response = await fetch('/api/contact', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(formData),
         });
+
+        const result = await response.json();
+
+        if (response.ok) {
+          toast({
+            title: "메시지가 접수되었습니다!",
+            description: "메시지가 기록되었습니다. 빠른 시일 내에 연락드리겠습니다.",
+          });
+          setFormData({ name: "", email: "", subject: "", message: "" });
+        } else {
+          throw new Error(result.error || "서버 오류");
+        }
       }
     } catch (error) {
+      console.error('Contact form error:', error);
       toast({
         title: "전송 실패",
-        description: "네트워크 오류가 발생했습니다.",
+        description: "메시지 전송에 실패했습니다. 직접 whr0216@naver.com으로 연락해주세요.",
         variant: "destructive",
       });
     } finally {
