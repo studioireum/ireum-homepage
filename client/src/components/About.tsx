@@ -63,7 +63,7 @@ export default function About() {
               >
                 안녕하세요,
                 <br />
-                <span className="gradient-luxury text-3d">저는 원혜령</span>
+                <span className="text-gray-800">저는 원혜령</span>
                 <br />
                 입니다
               </motion.h1>
@@ -75,10 +75,37 @@ export default function About() {
                 transition={{ duration: 0.8, delay: 0.2 }}
                 viewport={{ once: true }}
               >
-                <span className="font-semibold text-gray-800">(주)디자인다</span> 및 <span className="font-semibold text-gray-800">"스튜디오 이름"</span> 대표로서
+                <span className="font-semibold text-gray-800">(주)디자인다</span> 및 <span className="font-semibold text-gray-800">"STUDIO IREUM"</span> 대표로서
                 <br />
-                <span className="gradient-text">AI 기술과 Space Branding</span>을 결합하여 혁신적인 공간 솔루션을 만드는 전문가입니다.
+                <span className="text-blue-600">건축+인테리어+브랜딩</span>을 융합한 스페이스 브랜딩 전문가입니다.
               </motion.p>
+
+              <motion.div
+                className="mt-8 p-6 bg-white rounded-lg shadow-lg max-w-lg"
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.4 }}
+                viewport={{ once: true }}
+              >
+                <h3 className="text-xl font-semibold text-gray-800 mb-4 font-korean">주요 경력</h3>
+                <div className="space-y-3 text-sm text-gray-600">
+                  <div>
+                    <span className="font-semibold text-gray-800">• 학력:</span> 건축학과 전공, 공간디자인(인테리어) 대학원 졸업
+                  </div>
+                  <div>
+                    <span className="font-semibold text-gray-800">• 건축사무소:</span> 공간건축, 정림건축 근무
+                  </div>
+                  <div>
+                    <span className="font-semibold text-gray-800">• 대기업 PM:</span> 삼성물산, 신세계 인테리어 프로젝트 매니저
+                  </div>
+                  <div>
+                    <span className="font-semibold text-gray-800">• 현재:</span> (주)디자인다 & STUDIO IREUM 대표
+                  </div>
+                  <div>
+                    <span className="font-semibold text-gray-800">• 전문분야:</span> 스페이스 브랜딩, AI 건축 컨설팅
+                  </div>
+                </div>
+              </motion.div>
 
               <motion.div 
                 className="flex gap-4 pt-4"

@@ -137,9 +137,9 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <span className="text-3d text-shadow-luxury">Space Branding</span>
+            <span className="text-white text-shadow-md">Space Branding</span>
             <br />
-            <span className="gradient-luxury neon-glow">Studio</span>
+            <span className="text-white text-shadow-md">STUDIO IREUM</span>
           </motion.h1>
 
           <motion.p

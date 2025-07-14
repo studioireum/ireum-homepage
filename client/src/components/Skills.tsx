@@ -106,7 +106,7 @@ export default function Services() {
           viewport={{ once: true }}
         >
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 font-display text-3d">
-            <span className="gradient-luxury">서비스</span>
+            <span className="text-gray-800">서비스</span>
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto font-korean">
             <span className="gradient-text">Space Branding</span>을 통해 공간에 새로운 <span className="font-semibold text-gray-800">가치를 창조</span>합니다.

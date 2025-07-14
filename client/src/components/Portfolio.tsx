@@ -263,7 +263,7 @@ export default function Projects() {
           viewport={{ once: true }}
         >
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 font-display text-3d">
-            <span className="gradient-luxury">프로젝트</span>
+            <span className="text-gray-800">프로젝트</span>
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto font-korean">
             <span className="font-semibold text-gray-800">AI 기술과 Space Branding</span>을 결합한 혁신적인 <span className="gradient-text">프로젝트들</span>을 소개합니다.

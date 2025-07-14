@@ -59,10 +59,10 @@ export default function Contact() {
   ];
 
   const socialLinks = [
-    { icon: "fab fa-github", href: "#", label: "GitHub" },
-    { icon: "fab fa-linkedin", href: "#", label: "LinkedIn" },
-    { icon: "fab fa-twitter", href: "#", label: "Twitter" },
-    { icon: "fab fa-instagram", href: "#", label: "Instagram" },
+    { icon: "fab fa-instagram", href: "https://www.instagram.com/dezainda", label: "Instagram" },
+    { icon: "fab fa-linkedin", href: "https://www.linkedin.com/in/whr0216/", label: "LinkedIn" },
+    { icon: "fab fa-facebook", href: "https://www.facebook.com/whr0216@gmail.com", label: "Facebook" },
+    { icon: "fas fa-blog", href: "https://blog.naver.com/whr0216", label: "Naver Blog" },
   ];
 
   return (
@@ -115,7 +115,7 @@ export default function Contact() {
           viewport={{ once: true }}
         >
           <h2 className="text-4xl md:text-5xl font-bold mb-6 font-display text-3d">
-            <span className="gradient-luxury">연락하기</span>
+            <span className="text-white">연락하기</span>
           </h2>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto font-korean text-shadow-glow">
             새로운 <span className="neon-glow">프로젝트나 협업 기회</span>에 대해 이야기해보세요!
@@ -167,6 +167,8 @@ export default function Contact() {
                   <motion.a
                     key={social.label}
                     href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="w-12 h-12 bg-gray-800 hover:bg-primary rounded-full flex items-center justify-center transition-colors duration-300"
                     whileHover={{ scale: 1.2, rotate: 360 }}
                     whileTap={{ scale: 0.9 }}
