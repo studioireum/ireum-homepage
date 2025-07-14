@@ -25,8 +25,8 @@ export default function Admin() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedMessage, setSelectedMessage] = useState<Message | null>(null);
 
-  // 관리자 비밀번호 (실제 환경에서는 서버에서 검증해야 함)
-  const ADMIN_PASSWORD = "studio2025admin";
+  // 관리자 비밀번호 - 원하시는 비밀번호로 변경하세요
+  const ADMIN_PASSWORD = "your_password_here"; // 이 부분을 원하는 비밀번호로 변경
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -109,7 +109,7 @@ export default function Admin() {
                 관리자 로그인
               </CardTitle>
               <p className="text-gray-600 mt-2">
-                관리자 페이지에 접근하려면 비밀번호를 입력하세요
+                관리자만 접근할 수 있는 메시지 관리 페이지입니다
               </p>
             </CardHeader>
             <CardContent>
@@ -151,7 +151,8 @@ export default function Admin() {
           </Card>
           
           <div className="mt-6 text-center text-sm text-gray-500">
-            <p>관리자 권한이 필요한 페이지입니다</p>
+            <p>일반 방문자는 홈페이지를 자유롭게 이용하실 수 있습니다</p>
+            <p>이 페이지는 관리자 전용입니다</p>
           </div>
         </motion.div>
       </div>
