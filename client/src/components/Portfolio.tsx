@@ -10,6 +10,7 @@ import gatuImage6 from "@assets/1729509891538-8_1750290785639.jpg";
 import gatuImage7 from "@assets/1729509891538-9_1750290785640.jpg";
 import gatuImage8 from "@assets/1729509891538-13_1750290785640.jpg";
 import gatuImage9 from "@assets/1729509891538-14_1750290785641.jpg";
+import gatuImageNew from "@assets/image_1752480966459.png";
 
 // ND 직원식당 이미지들
 import ndImage1 from "@assets/songgagyeonggihoeg_55459_Eye-level_diagonal_interior_view_of__7dd72bab-0f9b-4bed-8170-cc5997beb452_3_1750291977950.png";
@@ -56,7 +57,7 @@ export default function Projects() {
       title: "가츠중독 - 돈카츠 프랜차이즈 1호점",
       description:
         "강동구에 위치한 돈카츠 프랜차이즈 1호점으로, 대기업 출신 창업자의 미니멀하고 내추럴한 공간 콘셉트를 구현했습니다. 조명의 색온도와 광원 설계, IoT/ICT 기반 신기술 조명기구 선정, 재료의 패턴과 컬러 매칭, 최적의 레이아웃 설계를 통해 브랜드 아이덴티티와 고객 경험을 조화시킨 공간을 완성했습니다.",
-      image: gatuImage1,
+      image: gatuImageNew,
       technologies: ["조명 설계", "IoT/ICT 기술", "미니멀 디자인"],
       techColors: [
         "bg-amber-100 text-amber-700",
