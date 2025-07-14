@@ -41,10 +41,10 @@ export default function Contact() {
         reply_to: formData.email,
       };
 
-      // EmailJS 서비스 ID, 템플릿 ID, 공개 키가 설정되어 있다면 EmailJS 사용
-      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+      // EmailJS 서비스 ID, 템플릿 ID, 공개 키
+      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_5z7al9l';
+      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_t1n05es';
+      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'KMiGeXUpDOoQK0lks';
 
       if (serviceId && templateId && publicKey) {
         await emailjs.send(serviceId, templateId, templateParams, publicKey);
