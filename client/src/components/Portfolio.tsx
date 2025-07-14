@@ -25,6 +25,19 @@ import ndImage10 from "@assets/songgagyeonggihoeg_55459_Wall-fixed_bench_seating
 import ndImage11 from "@assets/songgagyeonggihoeg_55459_Wall-fixed_bench_seating_with_compac_41d9114b-1b2c-4729-98b7-e93de82446e8_2_1750291977954.png";
 import ndImage12 from "@assets/songgagyeonggihoeg_55459_Single-person_dining_seats_in_an_und_77d2f878-95b8-47ed-a0e8-a8172fe40767_0_1750291977954.png";
 
+// 신세계 직원식당 내 카페 이미지들
+import cafeImage1 from "@assets/신세계8층커피숍시안 (2)_1752480333537.png";
+import cafeImage2 from "@assets/songgagyeonggihoeg_55459_Install_a_horizontal_fascia_structure__c6ab4aed-1986-4f1d-aec4-bc6c52276d98_1752480333537.png";
+import cafeImage3 from "@assets/midjourney-editor-1747063667948_1752480333538.png";
+import cafeImage4 from "@assets/midjourney-editor-1747063363773_1752480333538.png";
+import cafeImage5 from "@assets/bf4cd1c28b622fafd21ff0777ea8d3203e9572db2d81f664c8e92707d02bc93f_1752480333539.jpg";
+import cafeImage6 from "@assets/songgagyeonggihoeg_55459_Biophilic_interior_made_on_ivory_shelv_c3071602-5e85-4f2c-817d-4020e6283f15_1752480333539.png";
+import cafeImage7 from "@assets/songgagyeonggihoeg_55459_A_large_lush_2m_tall_benjamin_tree_i_c76fb449-34c9-4626-9c82-dfb3da5e2f98_0_1752480333540.png";
+import cafeImage8 from "@assets/songgagyeonggihoeg_55459_An_interior_3D_rendering_based_on_an_a_140da3a5-4591-4386-b188-7a9549177585_1752480333541.png";
+import cafeImage9 from "@assets/songgagyeonggihoeg_55459_An_interior_3D_rendering_based_on_an_a_b7e94d7b-9c0f-4647-95d4-80ffa0d83234_1752480333541.png";
+import cafeImage10 from "@assets/신세계8층커피숍시안 (1)_1752480333542.png";
+import cafeImage11 from "@assets/신세계8층커피숍시안 (3)_1752480333542.png";
+
 interface Project {
   title: string;
   description: string;
@@ -104,17 +117,30 @@ export default function Projects() {
       ],
     },
     {
-      title: "신세계백화점 강남점 VIP 라운지",
+      title: "신세계 직원식당 내 카페",
       description:
-        "럭셔리 브랜드의 정체성을 공간에 구현한 프리미엄 고객 전용 라운지로, 브랜드 가치와 고객 경험을 일치시키는 통합적 공간 브랜딩 프로젝트입니다.",
-      image:
-        "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=400",
-      technologies: ["럭셔리 브랜딩", "인테리어 디자인", "고객 경험"],
+        "신세계백화점 영등포점 지하 1층 직원식당 내 카페 리모델링 프로젝트로, 직원 복지 개선과 감성적 휴식 공간 제공을 위한 바이오필릭 디자인과 미드센추리 모던 스타일을 조화시킨 복지 공간입니다.",
+      image: cafeImage1,
+      technologies: ["바이오필릭 디자인", "미드센추리 모던", "복지 공간 설계"],
       techColors: [
+        "bg-green-100 text-green-700",
         "bg-amber-100 text-amber-700",
-        "bg-slate-100 text-slate-700", 
-        "bg-rose-100 text-rose-700",
+        "bg-blue-100 text-blue-700",
       ],
+      detailImages: [
+        cafeImage1,
+        cafeImage2,
+        cafeImage3,
+        cafeImage4,
+        cafeImage5,
+        cafeImage6,
+        cafeImage7,
+        cafeImage8,
+        cafeImage9,
+        cafeImage10,
+        cafeImage11
+      ],
+      fullDescription: "신세계백화점 영등포점 지하 1층 직원식당 내 카페 리모델링 프로젝트입니다. '한 잔의 커피가 공간을 완성하도록 설계'한다는 미션으로 직원 복지 개선과 감성적 휴식 공간을 제공하는 것이 핵심 목표였습니다.\n\n주요 작업 내용:\n• 바이오필릭 디자인: 실내 수직정원, 그린월, 대형 벤자민 트리 등 자연 요소 적극 도입\n• 미드센추리 모던 스타일: 따뜻한 우드톤과 복고적 편안함으로 힐링 분위기 연출\n• 동선 최적화: 배식과 퇴식을 고려한 효율적인 픽업/리턴존 설계\n• 조명 디자인: 간접조명과 펜던트 조명으로 시각적 리듬 강조, 아치형 니치 조명으로 포인트 연출\n• 감성 복지 공간: '잠깐 내가 왕이 되는 시간'이라는 컨셉으로 직원들의 심리적 안정감과 만족도 향상\n• 브랜드 연계: 신세계 브랜드 가치와 연결되는 감성 플랫폼 역할\n\n디자인 철학:\n'사용자의 움직임이 곧 공간의 디자인'이라는 철학으로 최종 사용자인 직원들의 동선과 감각을 중심으로 한 공간 주도형 설계를 적용했습니다. 단순한 카페가 아닌 직원 복지의 얼굴이 되는 공간으로 기획했습니다.",
     },
     {
       title: "제주 문화예술공간 '바람'",
