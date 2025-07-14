@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import studioLogo from "@assets/가로워드마크_1752495437816.png";
 
 export default function Hero() {
   const scrollToSection = (sectionId: string) => {
@@ -131,25 +132,33 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <motion.h1
-            className="text-5xl md:text-7xl font-bold mb-6 leading-tight font-display"
+          <motion.div
+            className="mb-6"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <span className="text-white text-shadow-md">Space Branding</span>
-            <br />
-            <span className="text-white text-shadow-md">STUDIO IREUM</span>
-          </motion.h1>
+            <h1 className="text-5xl md:text-7xl font-bold mb-4 leading-tight font-display">
+              <span className="text-white">Space Branding</span>
+            </h1>
+            <motion.img
+              src={studioLogo}
+              alt="STUDIO IREUM"
+              className="h-16 md:h-20 mx-auto filter brightness-0 invert"
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+            />
+          </motion.div>
 
           <motion.p
-            className="text-xl md:text-2xl mb-8 text-gray-100 max-w-3xl mx-auto font-korean text-shadow-glow"
+            className="text-xl md:text-2xl mb-8 text-gray-100 max-w-3xl mx-auto font-korean"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
           >
             <span className="font-semibold">건축+인테리어+브랜딩</span>을 통해 공간에 의미와 가치를 부여하고,
-            <br />새로운 <span className="gradient-luxury">공간문화</span>를 만들어갑니다.
+            <br />새로운 <span className="text-blue-400 font-bold text-2xl">공간문화</span>를 만들어갑니다.
           </motion.p>
 
           <motion.div

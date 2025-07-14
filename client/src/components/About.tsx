@@ -81,7 +81,7 @@ export default function About() {
               </motion.p>
 
               <motion.div
-                className="mt-8 p-6 bg-white rounded-lg shadow-lg max-w-lg"
+                className="mt-8 p-6 bg-white rounded-lg max-w-lg"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.4 }}
@@ -152,7 +152,7 @@ export default function About() {
               whileHover={{ scale: 1.02 }}
               transition={{ duration: 0.3 }}
             >
-              <div className="w-80 h-96 bg-gradient-to-br from-gray-100 to-gray-200 rounded-2xl overflow-hidden shadow-2xl">
+              <div className="w-80 h-96 bg-gradient-to-br from-gray-100 to-gray-200 rounded-2xl overflow-hidden">
                 <motion.img
                   src={profileImage}
                   alt="원혜령 프로필"

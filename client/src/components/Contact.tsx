@@ -63,6 +63,7 @@ export default function Contact() {
     { icon: "fab fa-linkedin", href: "https://www.linkedin.com/in/whr0216/", label: "LinkedIn" },
     { icon: "fab fa-facebook", href: "https://www.facebook.com/whr0216@gmail.com", label: "Facebook" },
     { icon: "fas fa-blog", href: "https://blog.naver.com/whr0216", label: "Naver Blog" },
+    { icon: "fab fa-pinterest", href: "https://kr.pinterest.com/dezainda/", label: "Pinterest" },
   ];
 
   return (

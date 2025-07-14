@@ -21,31 +21,31 @@ export default function Services() {
     {
       title: "건축 & 설계",
       icon: "fas fa-building",
-      iconColor: "text-blue-600",
+      iconColor: "text-blue-500",
       skills: [
-        { name: "공간 설계", percentage: 95, color: "bg-blue-600" },
-        { name: "건축 기획", percentage: 90, color: "bg-blue-600" },
-        { name: "도면 작성", percentage: 88, color: "bg-blue-600" },
+        { name: "공간 설계", percentage: 95, color: "bg-blue-500" },
+        { name: "건축 기획", percentage: 90, color: "bg-blue-500" },
+        { name: "도면 작성", percentage: 88, color: "bg-blue-500" },
       ],
     },
     {
       title: "인테리어 & 디자인",
       icon: "fas fa-palette",
-      iconColor: "text-green-600",
+      iconColor: "text-teal-500",
       skills: [
-        { name: "공간 디자인", percentage: 95, color: "bg-green-600" },
-        { name: "인테리어 PM", percentage: 92, color: "bg-green-600" },
-        { name: "컬러 & 소재", percentage: 90, color: "bg-green-600" },
+        { name: "공간 디자인", percentage: 95, color: "bg-teal-500" },
+        { name: "인테리어 PM", percentage: 92, color: "bg-teal-500" },
+        { name: "컬러 & 소재", percentage: 90, color: "bg-teal-500" },
       ],
     },
     {
       title: "브랜딩 & 기획",
       icon: "fas fa-lightbulb",
-      iconColor: "text-purple-600",
+      iconColor: "text-indigo-500",
       skills: [
-        { name: "브랜드 전략", percentage: 88, color: "bg-purple-600" },
-        { name: "공간 브랜딩", percentage: 95, color: "bg-purple-600" },
-        { name: "문화 기획", percentage: 85, color: "bg-purple-600" },
+        { name: "브랜드 전략", percentage: 88, color: "bg-indigo-500" },
+        { name: "공간 브랜딩", percentage: 95, color: "bg-indigo-500" },
+        { name: "문화 기획", percentage: 85, color: "bg-indigo-500" },
       ],
     },
   ];
@@ -130,8 +130,8 @@ export default function Services() {
                     category.title === "건축 & 설계"
                       ? "bg-blue-100"
                       : category.title === "인테리어 & 디자인"
-                      ? "bg-green-100"
-                      : "bg-purple-100"
+                      ? "bg-teal-100"
+                      : "bg-indigo-100"
                   } rounded-full flex items-center justify-center mx-auto mb-4`}
                   whileHover={{ scale: 1.1, rotate: 360 }}
                   transition={{ duration: 0.5 }}

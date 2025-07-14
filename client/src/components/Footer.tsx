@@ -30,7 +30,7 @@ export default function Footer() {
             transition={{ duration: 0.5 }}
             viewport={{ once: true }}
           >
-            Studio Name
+            STUDIO IREUM
           </motion.div>
 
           <motion.p
@@ -75,7 +75,7 @@ export default function Footer() {
             viewport={{ once: true }}
           >
             <p className="text-gray-400">
-              &copy; 2024 Studio Name. All rights reserved.
+              &copy; 2024 STUDIO IREUM. All rights reserved.
             </p>
           </motion.div>
         </div>
