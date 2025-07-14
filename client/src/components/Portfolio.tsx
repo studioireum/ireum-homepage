@@ -294,7 +294,7 @@ export default function Projects() {
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 font-display text-3d">
+          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 font-poppins">
             <span className="text-gray-800">프로젝트</span>
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto font-korean">

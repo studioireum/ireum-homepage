@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import studioLogo from "@assets/가로워드마크_1752495437816.png";
 
 export default function Footer() {
   const scrollToSection = (sectionId: string) => {
@@ -21,7 +22,7 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <motion.div
-            className="text-2xl font-bold mb-4 cursor-pointer"
+            className="mb-4 cursor-pointer flex justify-center"
             onClick={() => scrollToSection("home")}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
@@ -30,7 +31,19 @@ export default function Footer() {
             transition={{ duration: 0.5 }}
             viewport={{ once: true }}
           >
-            STUDIO IREUM
+            <img 
+              src={studioLogo} 
+              alt="STUDIO IREUM" 
+              className="h-8 w-auto object-contain filter brightness-0 invert"
+              onError={(e) => {
+                const target = e.target as HTMLImageElement;
+                target.style.display = 'none';
+                const fallback = document.createElement('div');
+                fallback.className = 'font-poppins text-2xl font-bold text-white flex items-center';
+                fallback.innerHTML = '<span style="font-weight: 400;">STUDIO</span><span style="font-weight: 700; margin-left: 4px;">IREUM</span>';
+                target.parentNode?.insertBefore(fallback, target);
+              }}
+            />
           </motion.div>
 
           <motion.p

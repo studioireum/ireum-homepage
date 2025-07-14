@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import studioLogo from "@assets/가로워드마크_1752495437816.png";
 
 export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -36,12 +37,24 @@ export default function Navigation() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center py-4">
           <motion.div
-            className="text-2xl font-bold text-primary cursor-pointer"
+            className="cursor-pointer"
             onClick={() => scrollToSection("home")}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
-            Studio Name
+            <img 
+              src={studioLogo} 
+              alt="STUDIO IREUM" 
+              className="h-8 w-auto object-contain"
+              onError={(e) => {
+                const target = e.target as HTMLImageElement;
+                target.style.display = 'none';
+                const fallback = document.createElement('div');
+                fallback.className = 'font-poppins text-2xl font-bold text-primary flex items-center';
+                fallback.innerHTML = '<span className="font-normal">STUDIO</span><span className="font-bold ml-1">IREUM</span>';
+                target.parentNode?.insertBefore(fallback, target);
+              }}
+            />
           </motion.div>
 
           <div className="hidden md:flex space-x-8">

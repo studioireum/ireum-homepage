@@ -115,11 +115,11 @@ export default function Contact() {
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 font-display text-3d">
+          <h2 className="text-4xl md:text-5xl font-bold mb-6 font-poppins">
             <span className="text-white">연락하기</span>
           </h2>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto font-korean text-shadow-glow">
-            새로운 <span className="neon-glow">프로젝트나 협업 기회</span>에 대해 이야기해보세요!
+          <p className="text-xl text-gray-300 max-w-3xl mx-auto font-korean">
+            새로운 <span className="text-blue-400">프로젝트나 협업 기회</span>에 대해 이야기해보세요!
           </p>
         </motion.div>
 

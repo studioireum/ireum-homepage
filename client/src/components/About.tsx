@@ -55,7 +55,7 @@ export default function About() {
           >
             <div className="space-y-6">
               <motion.h1 
-                className="text-4xl md:text-5xl font-bold text-gray-900 leading-tight font-display"
+                className="text-4xl md:text-5xl font-bold text-gray-900 leading-tight font-poppins"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8 }}
