@@ -52,6 +52,20 @@ import incheonImage9 from "@assets/02_1752481185684.png";
 import incheonImage10 from "@assets/03_1752481185685.png";
 import incheonImage11 from "@assets/04_1752481185685.png";
 
+// 농수산물공사 쿠킹스튜디오 이미지들
+import cookingImage1 from "@assets/★20210609_204414_1752490065022.jpg";
+import cookingImage2 from "@assets/★20210607_151419_1752490065022.jpg";
+import cookingImage3 from "@assets/★20210609_153844_1752490065022.jpg";
+import cookingImage4 from "@assets/★20210609_155305_1752490065023.jpg";
+import cookingImage5 from "@assets/★20210609_155751_1752490065023.jpg";
+import cookingImage6 from "@assets/★20210609_160320_1752490065024.jpg";
+import cookingImage7 from "@assets/★20210609_160929_1752490065024.jpg";
+import cookingImage8 from "@assets/★20210609_161322_1752490065025.jpg";
+import cookingImage9 from "@assets/★20210609_161354_1752490065025.jpg";
+import cookingImage10 from "@assets/★20210609_161358_1752490065025.jpg";
+import cookingImage11 from "@assets/★20210609_161828_1752490065026.jpg";
+import cookingImage12 from "@assets/★20210609_162111_1752490065026.jpg";
+
 interface Project {
   title: string;
   description: string;
@@ -196,17 +210,31 @@ export default function Projects() {
       ],
     },
     {
-      title: "테헤란로 프리미엄 오피스 로비",
+      title: "농수산물공사 쿠킹스튜디오",
       description:
-        "혁신과 신뢰를 상징하는 기업 브랜드 가치를 공간에 투영한 오피스 빌딩 로비 및 공용공간 브랜딩으로, 직원과 방문객에게 일관된 브랜드 경험을 제공합니다.",
-      image:
-        "https://images.unsplash.com/photo-1497366811353-6870744d04b2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=400",
-      technologies: ["기업 브랜딩", "오피스 디자인", "브랜드 경험"],
+        "음식업 소상공인을 위한 쿠킹클래스 공간으로, 민트와 화이트의 청량하고 깨끗한 컬러에 블랙 포인트로 강조한 깔끔하고 상큼한 공간입니다. 식음의 위생성과 MZ세대를 공략하는 청량함을 담아 시각적 하이라키에서 컬러를 최상위에 둔 가성비 높은 설계입니다.",
+      image: cookingImage6,
+      technologies: ["컬러 중심 설계", "위생적 디자인", "방송촬영 공간"],
       techColors: [
+        "bg-emerald-100 text-emerald-700",
         "bg-gray-100 text-gray-700",
-        "bg-blue-100 text-blue-700",
-        "bg-teal-100 text-teal-700",
+        "bg-purple-100 text-purple-700",
       ],
+      detailImages: [
+        cookingImage1,
+        cookingImage2,
+        cookingImage3,
+        cookingImage4,
+        cookingImage5,
+        cookingImage6,
+        cookingImage7,
+        cookingImage8,
+        cookingImage9,
+        cookingImage10,
+        cookingImage11,
+        cookingImage12
+      ],
+      fullDescription: "농수산물공사 소상공인 지원을 위한 쿠킹스튜디오 프로젝트입니다. 음식업을 하는 소상공인 대상 쿠킹클래스를 열어 소상공인을 돕고자 하는 취지로 조성된 공간입니다.\n\n주요 작업 내용:\n• 컬러 전략: 민트와 화이트의 청량하고 깨끗한 컬러 조합으로 위생적 이미지 구축\n• 포인트 컬러: 블랙을 주요 강조색으로 활용하여 공간의 시각적 강약 조절\n• MZ세대 타겟팅: 농수산물공사의 청량함을 담아 젊은 세대에게 어필하는 감각적 공간 연출\n• 시각적 하이라키: 컬러를 최상위에 둔 설계로 예산 제약 하에서도 강한 임팩트 구현\n• 다목적 공간 구성: 쿠킹클래스 존 외에 브로드캐스팅 존을 별도 구획하여 유튜브 등 방송촬영 가능\n• 네트워킹 공간: 식음사업자들의 교류를 위한 웨이팅 및 휴식 공간 배려\n• 위생성 강조: 식음업 특성상 청결함과 위생성을 시각적으로 부각시키는 마감재와 색채 계획\n\n디자인 철학:\n제한된 예산 내에서 컬러를 핵심 디자인 요소로 활용하여 최대한의 시각적 효과를 창출했습니다. 소상공인 지원이라는 공간의 목적성과 농수산물공사의 브랜드 가치를 조화시킨 실용적이면서도 감각적인 공간을 완성했습니다.",
     },
   ];
 
