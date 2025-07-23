@@ -153,6 +153,10 @@ Changelog:
   - Improved chatbot UI with "상담" label for better user clarity
   - Removed overlapping UI elements between chatbot and admin functions
   - Added professional admin dashboard with statistics and message management
+- July 23, 2025. Domain setup and deployment preparation
+  - Changed domain from 이름.kr to iruem.kr for better branding
+  - Updated project documentation with new domain information
+  - Prepared deployment guide with GitHub backup instructions
 ```
 
 ## User Preferences
@@ -161,6 +165,7 @@ Changelog:
 User Profile: 원혜령, Space Branding specialist
 - Name: 원혜령
 - Studio: "스튜디오 이름" (Studio Name)
+- Domain: iruem.kr
 - Background: Architecture major, graduate degree in Space Design (Interior)
 - Experience: Architecture firm (공간,정림), Samsung & Shinsegae Interior PM
 - Current focus: Space Branding (건축+인테리어+브랜딩)
