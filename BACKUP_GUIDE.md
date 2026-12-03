@@ -28,7 +28,7 @@
 
 ### 2. 커스텀 도메인 설정
 - Replit 배포 설정에서 "Custom domains" 
-- iruem.kr 도메인 추가
+- ireum.kr 도메인 추가
 
 ### 3. DNS 설정 (도메인 구매처에서)
 ```
