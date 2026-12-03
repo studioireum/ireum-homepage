@@ -1,6 +1,6 @@
-import OpenAI from "openai";
-
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+// OpenAI 클라이언트는 쓰지 않는다. (예전에 모듈 로드 시점에 클라이언트를 만들었기 때문에
+// OPENAI_API_KEY 가 없는 환경에서는 서버가 아예 뜨지 않았다.)
+// 지금은 키워드 FAQ + 기본 안내 문구로만 응답한다.
 
 // 원혜령 대표에 대한 상세 정보
 const CONTEXT_DATA = `

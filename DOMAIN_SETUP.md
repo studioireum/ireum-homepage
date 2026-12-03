@@ -31,6 +31,19 @@
    - 인증용 TXT 값이 새로 발급되면 hosting.kr DNS 관리 화면에서 TXT 값만 교체합니다.
 6. `www.ireum.kr`도 쓰려면 Replit이 안내하는 CNAME 값을 hosting.kr에 추가합니다.
 
+## 1-1. 대안: Render로 배포할 경우
+
+Replit 배포가 막혀 있을 때는 Render 무료 플랜으로 같은 사이트를 띄울 수 있습니다.
+저장소에 `render.yaml`이 준비되어 있어 **New + → Blueprint → 이 저장소 선택** 만으로 배포됩니다.
+
+1. Render에서 Blueprint 배포 → `ADMIN_PASSWORD` 값 입력 (메일 발송을 쓰려면 `GMAIL_USER`, `GMAIL_APP_PASSWORD`도)
+2. 배포 후 `https://ireum-homepage.onrender.com` 접속 확인
+3. hosting.kr DNS에서 `@` A 레코드를 Render가 안내하는 값으로 바꾸고, `www`는 CNAME으로 연결
+
+주의: Render 무료 플랜은 15분 정도 접속이 없으면 잠들어서 첫 접속이 30~60초 걸립니다.
+또한 서버 파일시스템이 재배포마다 초기화되므로 문의 내역은 `GMAIL_USER`/`GMAIL_APP_PASSWORD`를
+설정해 메일로 받는 방식을 권장합니다.
+
 ## 2. DNS 설정 위치
 
 - hosting.kr 로그인 → 도메인 관리 → `ireum.kr` → **DNS 관리(레코드 관리)**
