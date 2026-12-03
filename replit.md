@@ -111,6 +111,9 @@ This is a professional Korean language portfolio website for 원혜령's "스튜
 ### Environment Variables
 - **DATABASE_URL**: PostgreSQL connection string (required)
 - **NODE_ENV**: Environment mode (development/production)
+- **ADMIN_PASSWORD**: 관리자 페이지(`/admin`) 로그인 비밀번호. 반드시 환경변수(Replit Secrets)로만 설정하며 코드·문서에 적지 않는다. 값이 없으면 관리자 로그인과 `/api/messages`는 모두 거부된다(503).
+- **OPENAI_API_KEY**: 챗봇(OpenAI) 키
+- **GMAIL_USER**, **GMAIL_APP_PASSWORD**: 문의 메일 발송용 Gmail 계정과 앱 비밀번호
 
 ### Deployment Commands
 - **Development**: `npm run dev`
@@ -148,15 +151,20 @@ Changelog:
   - Integrated chatbot into main application for real-time customer support
   - Added comprehensive error handling for API quota limitations
 - July 14, 2025. Enhanced admin system and UI improvements
-  - Implemented secure admin page with password authentication (1101979000)
+  - Implemented admin page with password authentication ([REDACTED / set via ADMIN_PASSWORD env])
   - Added comprehensive message archive system with search and export
   - Improved chatbot UI with "상담" label for better user clarity
   - Removed overlapping UI elements between chatbot and admin functions
   - Added professional admin dashboard with statistics and message management
 - July 23, 2025. Domain setup and deployment preparation
-  - Changed domain from 이름.kr to iruem.kr for better branding
+  - Changed domain from 이름.kr to ireum.kr for better branding
   - Updated project documentation with new domain information
   - Prepared deployment guide with GitHub backup instructions
+- December 3, 2026. Admin authentication moved to the server
+  - Removed the hardcoded admin password from the browser bundle (client/src/pages/Admin.tsx)
+  - Added POST /api/admin/login, POST /api/admin/logout, GET /api/admin/session (server/admin-auth.ts)
+  - /api/messages now requires a valid admin token (was readable by anyone)
+  - Admin password is read only from the ADMIN_PASSWORD environment variable; if unset, admin access is refused
 ```
 
 ## User Preferences
@@ -165,7 +173,7 @@ Changelog:
 User Profile: 원혜령, Space Branding specialist
 - Name: 원혜령
 - Studio: "스튜디오 이름" (Studio Name)
-- Domain: iruem.kr
+- Domain: ireum.kr
 - Background: Architecture major, graduate degree in Space Design (Interior)
 - Experience: Architecture firm (공간,정림), Samsung & Shinsegae Interior PM
 - Current focus: Space Branding (건축+인테리어+브랜딩)

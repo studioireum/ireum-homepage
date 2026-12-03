@@ -4,8 +4,12 @@ import { storage } from "./storage";
 import { getChatResponse } from "./chatbot";
 import { sendContactEmail } from "./email";
 import { saveMessageToFile, sendKakaoNotification, getRecentMessages } from "./notifications";
+import { registerAdminAuth, requireAdmin } from "./admin-auth";
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // 관리자 인증 (로그인·로그아웃). ADMIN_PASSWORD 환경변수 사용
+  registerAdminAuth(app);
+
   // Chat API endpoint
   app.post("/api/chat", async (req, res) => {
     try {
@@ -68,8 +72,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // 메시지 목록 조회 API (관리자용)
-  app.get("/api/messages", async (req, res) => {
+  // 메시지 목록 조회 API (관리자용) — 로그인 토큰이 있어야만 응답
+  app.get("/api/messages", requireAdmin, async (req, res) => {
     try {
       const messages = await getRecentMessages();
       res.json({ messages });

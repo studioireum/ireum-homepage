@@ -16,40 +16,82 @@ interface Message {
 }
 
 export default function Admin() {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const ADMIN_TOKEN_KEY = "adminToken";
+
+  const [isAuthenticated, setIsAuthenticated] = useState(
+    () => Boolean(sessionStorage.getItem(ADMIN_TOKEN_KEY))
+  );
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [authError, setAuthError] = useState("");
+  const [loginPending, setLoginPending] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedMessage, setSelectedMessage] = useState<Message | null>(null);
 
-  // 관리자 비밀번호
-  const ADMIN_PASSWORD = "1101979000";
+  // 비밀번호는 서버(/api/admin/login)에서만 확인합니다.
+  // 브라우저 코드에는 비밀번호를 넣지 않습니다.
+  const getToken = () => sessionStorage.getItem(ADMIN_TOKEN_KEY) || "";
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (password === ADMIN_PASSWORD) {
-      setIsAuthenticated(true);
-      setAuthError("");
-      // 세션 저장
-      sessionStorage.setItem('adminAuth', 'true');
-    } else {
-      setAuthError("비밀번호가 올바르지 않습니다.");
+    if (loginPending) return;
+
+    setLoginPending(true);
+    setAuthError("");
+
+    try {
+      const response = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password }),
+      });
+      const data = await response.json().catch(() => ({}));
+
+      if (response.ok && typeof data.token === "string") {
+        sessionStorage.setItem(ADMIN_TOKEN_KEY, data.token);
+        setPassword("");
+        setIsAuthenticated(true);
+      } else {
+        setAuthError(data.error || "비밀번호가 올바르지 않습니다.");
+      }
+    } catch (error) {
+      console.error("로그인 실패:", error);
+      setAuthError("서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.");
+    } finally {
+      setLoginPending(false);
     }
   };
 
   const handleLogout = () => {
+    const token = getToken();
+    if (token) {
+      fetch("/api/admin/logout", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}` },
+      }).catch(() => undefined);
+    }
+    sessionStorage.removeItem(ADMIN_TOKEN_KEY);
     setIsAuthenticated(false);
-    sessionStorage.removeItem('adminAuth');
     setPassword("");
   };
 
   const fetchMessages = async () => {
     try {
       setLoading(true);
-      const response = await fetch('/api/messages');
+      const token = getToken();
+      const response = await fetch("/api/messages", {
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+      });
+
+      if (response.status === 401 || response.status === 503) {
+        sessionStorage.removeItem(ADMIN_TOKEN_KEY);
+        setIsAuthenticated(false);
+        setAuthError("세션이 만료되었습니다. 다시 로그인해 주세요.");
+        return;
+      }
+
       const data = await response.json();
       setMessages(data.messages || []);
     } catch (error) {
@@ -60,11 +102,27 @@ export default function Admin() {
   };
 
   useEffect(() => {
-    // 세션에서 인증 상태 확인
-    const savedAuth = sessionStorage.getItem('adminAuth');
-    if (savedAuth === 'true') {
-      setIsAuthenticated(true);
-    }
+    // 저장된 토큰이 남아 있으면 서버에서 아직 유효한지 확인합니다.
+    const token = getToken();
+    if (!token) return;
+
+    let cancelled = false;
+    fetch("/api/admin/session", { headers: { Authorization: `Bearer ${token}` } })
+      .then((response) => {
+        if (cancelled) return;
+        if (!response.ok) {
+          sessionStorage.removeItem(ADMIN_TOKEN_KEY);
+          setIsAuthenticated(false);
+          if (response.status === 401) {
+            setAuthError("세션이 만료되었습니다. 다시 로그인해 주세요.");
+          }
+        }
+      })
+      .catch(() => undefined);
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   useEffect(() => {
@@ -142,9 +200,9 @@ export default function Admin() {
                   </motion.div>
                 )}
                 
-                <Button type="submit" className="w-full">
+                <Button type="submit" className="w-full" disabled={loginPending}>
                   <Lock className="w-4 h-4 mr-2" />
-                  로그인
+                  {loginPending ? "확인 중..." : "로그인"}
                 </Button>
               </form>
             </CardContent>

@@ -1,79 +1,67 @@
-# iruem.kr 도메인 연결 가이드
+# ireum.kr 도메인 연결 가이드
 
-## 1. Replit 배포
+도메인: **ireum.kr** (등록기관: 메가존(주) / hosting.kr — 호스팅케이알)
+네임서버: ns1~ns4.hosting.co.kr
 
-1. **배포 실행**
-   - Replit 우측 상단 "Deploy" 버튼 클릭
-   - 배포 완료까지 대기 (약 2-5분)
-   - 임시 URL (예: https://your-app.replit.app) 확인
+## 0. 현재 상태 (2026-12-03 확인)
 
-## 2. 커스텀 도메인 설정
+| 항목 | 상태 |
+| --- | --- |
+| 도메인 등록 | 등록인 원혜령, 2025-07-21 등록, 2027-07-21 만료 |
+| DNS A 레코드 (`@`) | `34.111.179.208` — 설정됨 |
+| DNS TXT 레코드 (`@`) | `replit-verify=…` — Replit 도메인 인증용으로 설정됨 |
+| `www.ireum.kr` | 레코드 없음 |
+| 사이트 응답 | `https://ireum.kr` 접속 시 연결이 끊김 (ERR_CONNECTION_CLOSED) |
 
-1. **Replit에서 도메인 추가**
-   - 배포된 앱의 설정 페이지로 이동
-   - "Custom domains" 또는 "도메인" 섹션 찾기
-   - "Add domain" 클릭
-   - `iruem.kr` 입력 후 추가
+즉 **도메인과 DNS는 이미 Replit 배포에 맞게 설정되어 있고**, 남은 것은 Replit 쪽에서
+앱을 배포하고 이 도메인을 앱에 붙이는 일입니다.
 
-2. **DNS 설정값 확인**
-   - Replit에서 제공하는 CNAME 또는 A 레코드 값 복사
+## 1. Replit 배포 (남은 작업)
 
-## 3. 도메인 관리사이트에서 DNS 설정
+1. Replit에서 이 프로젝트를 엽니다.
+2. 우측 상단 **Deploy** → 배포 방식 확인 (`.replit`에 `autoscale`로 설정됨).
+3. 배포 전 **Secrets**에 아래 값을 넣습니다.
+   - `DATABASE_URL` (PostgreSQL)
+   - `ADMIN_PASSWORD` (관리자 페이지 비밀번호 — 새 값으로)
+   - `OPENAI_API_KEY`
+   - `GMAIL_USER`, `GMAIL_APP_PASSWORD`
+4. 배포가 끝나면 임시 주소(`https://<앱이름>.replit.app`)가 나옵니다. 이 주소로 사이트가 뜨는지 먼저 확인합니다.
+5. 배포된 앱의 설정에서 **Custom domains** → `ireum.kr` 추가.
+   - Replit이 요구하는 A 레코드(`34.111.179.208`)와 TXT(`replit-verify=…`)는 이미 등록되어 있으므로, 인증이 통과되면 바로 연결됩니다.
+   - 인증용 TXT 값이 새로 발급되면 hosting.kr DNS 관리 화면에서 TXT 값만 교체합니다.
+6. `www.ireum.kr`도 쓰려면 Replit이 안내하는 CNAME 값을 hosting.kr에 추가합니다.
 
-### 가비아 DNS 설정 예시:
-```
-호스트명: @
-레코드타입: A
-값/위치: [Replit에서 제공하는 IP 주소]
+## 2. DNS 설정 위치
 
-호스트명: www
-레코드타입: CNAME  
-값/위치: [Replit에서 제공하는 도메인]
-```
+- hosting.kr 로그인 → 도메인 관리 → `ireum.kr` → **DNS 관리(레코드 관리)**
+- 수정할 값: `@` A 레코드, `@` TXT 레코드, (필요 시) `www` CNAME
 
-### 후이즈 DNS 설정 예시:
-```
-도메인: iruem.kr
-타입: A
-값: [Replit IP 주소]
+## 3. SSL 인증서
 
-도메인: www.iruem.kr
-타입: CNAME
-값: [Replit 도메인]
-```
+- Replit이 커스텀 도메인 연결 시 인증서를 자동 발급합니다.
+- DNS 전파 후 반영까지 보통 수 분 ~ 24시간.
 
-## 4. SSL 인증서
+## 4. 확인 방법
 
-- Replit에서 자동으로 SSL 인증서 발급
-- HTTPS 자동 적용 (24시간 이내)
+1. `https://ireum.kr` 접속 → 첫 화면이 뜨는지
+2. `https://www.ireum.kr` (설정한 경우)
+3. `https://ireum.kr/admin` → 관리자 로그인 화면이 뜨고, `ADMIN_PASSWORD`로 로그인되는지
+4. 문의 폼에서 테스트 메시지 1건 전송 → 메일 수신 확인
 
-## 5. 확인 방법
+## 5. 문제 해결
 
-1. **DNS 전파 확인** (최대 24-48시간)
-   - `https://iruem.kr` 접속 테스트
-   - `https://www.iruem.kr` 접속 테스트
+- **연결이 끊김(ERR_CONNECTION_CLOSED)**: Replit 쪽에 도메인이 등록되지 않았거나 앱이 배포 중지 상태일 때 나옵니다. Replit의 Custom domains 목록과 배포 상태를 확인하세요.
+- **DNS가 안 바뀔 때**: hosting.kr에서 TTL을 300초로 낮춘 뒤 다시 확인.
+- **인증서 오류**: 도메인 인증 TXT가 일치하는지 확인 후 24시간 기다립니다.
 
-2. **기능 테스트**
-   - 모든 페이지 정상 작동 확인
-   - 챗봇 기능 확인
-   - 관리자 페이지 접속 확인
+## 6. 완료 후 체크리스트
 
-## 6. 문제 해결
-
-### DNS 전파가 안 될 때:
-- 도메인 구매처 고객센터 문의
-- DNS 설정값 재확인
-- TTL 값을 300초로 변경
-
-### SSL 인증서 문제:
-- Replit 지원팀 문의
-- 24시간 후 재확인
-
-## 7. 완료 후 체크리스트
-
-- [ ] iruem.kr 접속 가능
-- [ ] www.iruem.kr 접속 가능  
+- [ ] Replit에 `ADMIN_PASSWORD` 등 Secrets 등록
+- [ ] Replit 배포 완료 (임시 주소 접속 확인)
+- [ ] Replit에 `ireum.kr` 커스텀 도메인 추가
+- [ ] iruem.kr → **ireum.kr** 접속 가능
+- [ ] www.ireum.kr 접속 가능 (설정한 경우)
 - [ ] HTTPS 보안 연결 확인
 - [ ] 모바일에서 접속 테스트
 - [ ] 챗봇 정상 작동 확인
-- [ ] 관리자 페이지 접속 확인
+- [ ] 관리자 페이지 로그인 확인
