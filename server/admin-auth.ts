@@ -98,6 +98,7 @@ export function registerAdminAuth(app: Express) {
     }
 
     const token = issueToken();
+    attempts.delete(ip);
     return res.json({ token, expiresIn: Math.floor(TOKEN_TTL_MS / 1000) });
   });
 

@@ -3,6 +3,9 @@ import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 
 const app = express();
+// Replit/Render 같은 프록시 뒤에서 동작하므로 클라이언트 IP를 X-Forwarded-For에서 얻는다.
+// (관리자 로그인 시도 제한을 IP별로 세기 위해 필요. 한 단계 프록시만 신뢰)
+app.set("trust proxy", 1);
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
